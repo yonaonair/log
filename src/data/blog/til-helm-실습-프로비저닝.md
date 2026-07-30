@@ -2,11 +2,15 @@
 title: 'TIL: helm 실습 / 프로비저닝'
 description: ''
 pubDatetime: 2026-07-30T06:47:34.854Z
-modDatetime: 2026-07-30T07:02:41.650Z
+modDatetime: 2026-07-30T07:05:13.537Z
 slug: til-helm-실습-프로비저닝
 featured: false
 draft: false
-tags: []
+tags:
+  - 쿠버네티스
+  - helm
+series: kubenetes
+category: Tech
 ---
 # 1. 복습
 
@@ -134,7 +138,7 @@ Spec:
 ```
 
 <div color="red" data-type="callout" data-color="red" class="callout callout-red">
-<p>❓주어진 예시와 값이 다른데, 어떤 게 필수값인지 몰라서 어떻게 작성해야 할 지 몰르겠음!!</p><p>→  주어진 예시는 <code>kind: Pod</code>인데, 문제에서 요구하는 건 <code>kind: Deployment</code>예요. Pod와 Deployment는 spec 구조 자체가 달라요.</p><p>Pod는 <code>spec:</code> 바로 밑에 <code>containers</code>, <code>volumes</code>가 옵니다. 근데 Deployment는 <code>spec:</code> 밑에 바로 containers가 오는 게 아니라, 그 사이에 뭔가 하나 더 껴야 해요. Deployment의 spec에 필수로 들어가는 게 뭔지 기억나세요?</p><p>힌트: Deployment는 여러 개의 Pod를 관리하기 때문에, "어떤 Pod들을 관리할지" 표시하는 필드(<code>selector</code>)와, 실제로 생성할 Pod의 틀(<code>template</code>)이 필요해요.</p><p>질문 3개 드릴게요:</p><ol><li><p>Deployment의 <code>apiVersion</code>은 뭐가 되어야 할까요? (Pod는 <code>v1</code>이었죠)</p></li><li><p><code>spec.selector.matchLabels</code>와 <code>spec.template.metadata.labels</code>는 왜 서로 값이 같아야 할까요?</p><ol class="tight" data-tight="true"><li><p>Deployment는 Pod를 직접 만드는 게 아니라 ReplicaSet을 통해 "어떤 라벨을 가진 Pod들을 내가 관리할지"를 지정해야 해요. 그 지정 필드가 <code>spec.selector.matchLabels</code>고, 실제로 생성되는 Pod에는 <code>spec.template.metadata.labels</code>로 그 라벨을 붙여줘야 해요.</p><p>공식 문서(Deployments, <a target="_blank" rel="noopener noreferrer nofollow" href="http://kubernetes.io/docs/concepts/workloads/controllers/deployment/#selector">kubernetes.io/docs/concepts/workloads/controllers/deployment/#selector</a>)에 이렇게 나와 있어요: <code>.spec.selector.matchLabels</code> 필드는 <code>.spec.template.metadata.labels</code> 필드와 반드시 일치해야 하고, 안 그러면 API에서 거부된다고요. 즉 이건 "권장"이 아니라 필수 규칙이에요.</p></li></ol></li><li><p>문제에서 준 <code>nodeSelector</code>, <code>hostPath</code> 값은 Deployment의 <code>spec</code> 바로 밑에 들어가야 할까요, 아니면 <code>spec.template.spec</code> 밑에 들어가야 할까요?</p><ol class="tight" data-tight="true"><li><p><code>nodeSelector</code>는 Deployment의 필드가 아니라 <strong>Pod의 필드</strong>예요 (공식문서: <a target="_blank" rel="noopener noreferrer nofollow" href="http://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector">kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector</a>). Deployment 안에서 Pod 스펙이 정의되는 곳이 <code>spec.template.spec</code>이니, 여기 들어가야 해요.</p></li><li><p><code>hostPath</code>도 마찬가지예요. 이건 그 자체로 최상위 필드가 아니라, <code>volumes</code> 리스트 안의 항목 하나가 갖는 속성이에요. <code>volumes</code>도 Pod 스펙 필드라서 역시 <code>spec.template.spec.volumes</code> 밑에 들어가고, 각 volume은 <code>name</code>이 있어야 컨테이너의 <code>volumeMounts</code>에서 참조할 수 있어요.</p></li></ol></li></ol>
+<p>❓주어진 예시와 값이 다른데, 어떤 게 필수값인지 몰라서 어떻게 작성해야 할 지 몰르겠음!!</p><p>→ 주어진 예시는 <code>kind: Pod</code>인데, 문제에서 요구하는 건 <code>kind: Deployment</code>예요. Pod와 Deployment는 spec 구조 자체가 달라요.</p><p>Pod는 <code>spec:</code> 바로 밑에 <code>containers</code>, <code>volumes</code>가 옵니다. 근데 Deployment는 <code>spec:</code> 밑에 바로 containers가 오는 게 아니라, 그 사이에 뭔가 하나 더 껴야 해요. Deployment의 spec에 필수로 들어가는 게 뭔지 기억나세요?</p><p>힌트: Deployment는 여러 개의 Pod를 관리하기 때문에, "어떤 Pod들을 관리할지" 표시하는 필드(<code>selector</code>)와, 실제로 생성할 Pod의 틀(<code>template</code>)이 필요해요.</p><p>질문 3개 드릴게요:</p><ol><li><p>Deployment의 <code>apiVersion</code>은 뭐가 되어야 할까요? (Pod는 <code>v1</code>이었죠)</p></li><li><p><code>spec.selector.matchLabels</code>와 <code>spec.template.metadata.labels</code>는 왜 서로 값이 같아야 할까요?</p><ol class="tight" data-tight="true"><li><p>Deployment는 Pod를 직접 만드는 게 아니라 ReplicaSet을 통해 "어떤 라벨을 가진 Pod들을 내가 관리할지"를 지정해야 해요. 그 지정 필드가 <code>spec.selector.matchLabels</code>고, 실제로 생성되는 Pod에는 <code>spec.template.metadata.labels</code>로 그 라벨을 붙여줘야 해요.</p><p>공식 문서(Deployments, <a target="_blank" rel="noopener noreferrer nofollow" href="http://kubernetes.io/docs/concepts/workloads/controllers/deployment/#selector">kubernetes.io/docs/concepts/workloads/controllers/deployment/#selector</a>)에 이렇게 나와 있어요: <code>.spec.selector.matchLabels</code> 필드는 <code>.spec.template.metadata.labels</code> 필드와 반드시 일치해야 하고, 안 그러면 API에서 거부된다고요. 즉 이건 "권장"이 아니라 필수 규칙이에요.</p></li></ol></li><li><p>문제에서 준 <code>nodeSelector</code>, <code>hostPath</code> 값은 Deployment의 <code>spec</code> 바로 밑에 들어가야 할까요, 아니면 <code>spec.template.spec</code> 밑에 들어가야 할까요?</p><ol class="tight" data-tight="true"><li><p><code>nodeSelector</code>는 Deployment의 필드가 아니라 <strong>Pod의 필드</strong>예요 (공식문서: <a target="_blank" rel="noopener noreferrer nofollow" href="http://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector">kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector</a>). Deployment 안에서 Pod 스펙이 정의되는 곳이 <code>spec.template.spec</code>이니, 여기 들어가야 해요.</p></li><li><p><code>hostPath</code>도 마찬가지예요. 이건 그 자체로 최상위 필드가 아니라, <code>volumes</code> 리스트 안의 항목 하나가 갖는 속성이에요. <code>volumes</code>도 Pod 스펙 필드라서 역시 <code>spec.template.spec.volumes</code> 밑에 들어가고, 각 volume은 <code>name</code>이 있어야 컨테이너의 <code>volumeMounts</code>에서 참조할 수 있어요.</p></li></ol></li></ol>
 </div>
 
 <div color="red" data-type="callout" data-color="red" class="callout callout-red">
@@ -631,12 +635,7 @@ spec:
 <div color="yellow" data-type="callout" data-color="yellow" class="callout callout-yellow">
 <p>💡<strong>문법 검증</strong></p><pre><code class="language-yaml">kubectl apply --dry-run=client -f</code></pre><pre><code class="language-yaml">ubuntu@jiseul494-master:~/20260728/static-provisioning-chart/templates$ k apply --dry-run=client -f static-deploy.yaml
 deployment.apps/static-deploy created (dry run)
-
-ubuntu@jiseul494-master:~/20260728/static-provisioning-chart/templates$ k apply --dry-run=client -f static-deploy2.yaml
-deployment.apps/static-deploy2 created (dry run)
-
-ubuntu@jiseul494-master:~/20260728/static-provisioning-chart/templates$ k apply --dry-run=client -f static-deploy3.yaml
-deployment.apps/static-deploy3 created (dry run)</code></pre>
+</code></pre><p><code>ubuntu@jiseul494-master:~/20260728/static-provisioning-chart/templates$ k apply --dry-run=client -f static-deploy2.yaml<br>deployment.apps/static-deploy2 created (dry run)</code></p><p><code>ubuntu@jiseul494-master:~/20260728/static-provisioning-chart/templates$ k apply --dry-run=client -f static-deploy3.yaml<br>deployment.apps/static-deploy3 created (dry run)</code></p><p></p>
 </div>
 
 #### 2.1.3. 변수화 (`values.yaml`)
@@ -644,14 +643,12 @@ deployment.apps/static-deploy3 created (dry run)</code></pre>
 <div color="yellow" data-type="callout" data-color="yellow" class="callout callout-yellow">
 <p>💡 여기서 까다로운 지점 하나: pod3(nginx)는 <code>command</code>도 <code>args</code>도 아예 없어. 근데 pod1은 <code>command</code>만 있고, pod2는 <code>command</code>+<code>args</code> 둘 다 있어.<br>만약 <code>values.yaml</code>에 리스트로 이 3개를 넣고 <code>range</code>로 템플릿 하나를 돌린다면, pod3 차례에서 <code>command</code>/<code>args</code> 필드는 어떻게 처리해야 할까? 무조건 두 필드를 다 출력하되 비워두면 될까, 아니면 값이 있을 때만 필드 자체를 출력해야 할까?<br>(힌트: Pod의 <code>command</code>/<code>args</code>를 실제로 빈 값 <code>[]</code>으로 넣으면 컨테이너 동작이 어떻게 될지 생각해봐.)</p><p>필드를 출력하되 비워두어도 실제로 동작은 해 — <code>command</code>/<code>args</code>를 빈 리스트(<code>[]</code>)로 두면 길이가 0이라서 kubelet이 "지정 안 한 것"과 똑같이 취급하고 이미지의 기본 ENTRYPOINT/CMD를 그대로 써. 그래서 pod3 케이스에서 결과적으로 문제는 안 생겨.</p><p>근데 이게 "일반적인 규칙"으로 확장 가능할까? 예를 들어 나중에 다른 필드(가령 <code>env</code>, <code>ports</code>, <code>resources.limits</code> 등)를 템플릿화할 때도 "값 없으면 그냥 빈 값으로 찍어도 문제없다"가 항상 성립할까? (힌트: 모든 k8s 필드가 command/args처럼 "비어있으면 무시된다"는 동작을 하진 않아. 예를 들면 <code>selector.matchLabels: {}</code>처럼 비면 아예 다른 의미가 되거나 에러가 나는 필드도 있어.)</p><p>그래서 Helm 템플릿을 짤 때의 일반적인 원칙은: <strong>값이 없으면 필드 자체를 아예 안 찍는 게 더 안전하고 명확해.</strong> 이때 쓰는 게 <code>{{- if }}</code> 조건문이야. 대략 이런 형태:</p><pre><code class="language-yaml">{{- if .command }}
 command: {{ toYaml .command | nindent 8 }}
-{{- end }}
-</code></pre><p>이렇게 하면 <code>.command</code> 값이 없는 pod3 차례에선 그 줄 자체가 아예 생성 안 돼.</p><p>정리하면, <code>range</code>로 3개를 순회하는 템플릿을 짤 때 이런 조건 분기(<code>if</code>)가 필요해질 거야. 자, 이제 실제로 <code>values.yaml</code>을 채워볼 차례인데 — 아까 내가 제안했던 구조 기억나?</p><pre><code class="language-yaml">deployments:
+{{- end }}</code></pre><p>이렇게 하면 <code>.command</code> 값이 없는 pod3 차례에선 그 줄 자체가 아예 생성 안 돼.</p><p>정리하면, <code>range</code>로 3개를 순회하는 템플릿을 짤 때 이런 조건 분기(<code>if</code>)가 필요해질 거야. 자, 이제 실제로 <code>values.yaml</code>을 채워볼 차례인데 — 아까 내가 제안했던 구조 기억나?</p><pre><code class="language-yaml">deployments:
   - name: ...
     image: ...
     command: [...]
     args: [...]
-    claimName: ...
-</code></pre><p>이걸 pod1/2/3 실제 값으로 채워보자.</p>
+    claimName: ...</code></pre><p>이걸 pod1/2/3 실제 값으로 채워보자.</p>
 </div>
 
 #### 2.1.3.1 `values.yaml` ver.1
@@ -730,27 +727,23 @@ deploy:
 <p>💡템플릿 작성으로 넘어가기 전에 중요한 질문 하나. <code>range</code>는 Go 템플릿 문법인데, 이게 반복문 안에서 <code>.</code>(dot, 현재 컨텍스트)를 <strong>바꿔버려</strong>.</p><pre><code class="language-yaml">{{- $global := .Values.global }}
 {{- range .Values.deploy }}
   ... 여기 안에서 . 은 뭘 가리킬까? 
-{{- end }}
-</code></pre><p><code>range .Values.deploy</code> 블록 <strong>안에서</strong> <code>.</code>은 이제 뭘 가리키게 될까? (전체 <code>.Values</code>? 아니면 리스트의 각 항목 하나, 예를 들면 <code>{name: static-deploy1, containerImage: busybox, ...}</code>?)</p><p>그리고 만약 그 안에서 <code>global.replicas</code> 값이 필요하면 <code>.Values.global.replicas</code>라고 써도 될까, 아니면 왜 미리 <code>$global</code>이라는 변수로 빼놨어야 했을까?</p>
+{{- end }}</code></pre><p><code>range .Values.deploy</code> 블록 <strong>안에서</strong> <code>.</code>은 이제 뭘 가리키게 될까? (전체 <code>.Values</code>? 아니면 리스트의 각 항목 하나, 예를 들면 <code>{name: static-deploy1, containerImage: busybox, ...}</code>?)</p><p>그리고 만약 그 안에서 <code>global.replicas</code> 값이 필요하면 <code>.Values.global.replicas</code>라고 써도 될까, 아니면 왜 미리 <code>$global</code>이라는 변수로 빼놨어야 했을까?</p>
 </div>
 
 <div color="yellow" data-type="callout" data-color="yellow" class="callout callout-yellow">
 <p>💡<strong>Helm 의 컨텍스트 (</strong><code>.</code><strong>) 개념</strong></p><p><strong>1. </strong><code>.</code><strong> (dot)은 "지금 내가 보고 있는 데이터 덩어리"를 가리키는 변수</strong></p><p>템플릿 최상위에서 <code>.</code>은 전체 객체를 가리킴. 그 안에 <code>.Values</code>, <code>.Release</code>, <code>.Chart</code> 같은 게 다 들어있음. 그래서 최상위에서는 <code>.Values.global.replicas</code>처럼 써서 값에 접근함.</p><p><strong>2. </strong><code>range</code><strong>, </strong><code>with</code><strong> 같은 블록에 들어가면 </strong><code>.</code><strong>이 재정의(rebind)</strong></p><pre><code class="language-yaml">{{- range .Values.deploy }}
   여기 안에서는 . 이 더 이상 전체 객체가 아니라
   .Values.deploy 리스트의 "현재 순회 중인 항목 1개"가 됨
-{{- end }}
-</code></pre><p>e.g. <code>.Values.deploy</code>가 이런 리스트라면:</p><pre><code class="language-yaml">deploy:
+{{- end }}</code></pre><p>e.g. <code>.Values.deploy</code>가 이런 리스트라면:</p><pre><code class="language-yaml">deploy:
   - name: static-deploy1
     containerImage: busybox
     ...
   - name: static-deploy2
-    ...
-</code></pre><p><code>range</code> 블록 안 첫 번째 순회에서 <code>.</code>은 <code>{name: static-deploy1, containerImage: busybox, ...}</code> 이 객체 자체가 됨. 그래서 안에서는 <code>.name</code>, <code>.containerImage</code>라고 바로 쓰면 됨 (<code>.Values.deploy.name</code>이 아니라!).</p><p><strong>3. 문제: </strong><code>range</code><strong> 안에서는 </strong><code>.Values</code><strong>가 사라져.</strong></p><p><code>.</code>이 리스트 항목으로 바뀌어버렸으니까, <code>range</code> 블록 안에서 <code>.Values.global.replicas</code>라고 쓰면 에러 남. 왜냐하면 지금 <code>.</code>은 <code>{name: ..., containerImage: ...}</code> 객체인데, 이 객체 안엔 <code>Values</code>라는 키가 없기때문.</p><p><strong>4. 그래서 </strong><code>$변수</code><strong>가 필요함.</strong></p><p>Go 템플릿에서 <code>$</code>로 시작하는 이름은 <strong>사용자가 선언한 변수</strong>고, <code>range</code>/<code>with</code>가 <code>.</code>을 바꿔도 <strong>변수 값은 그대로 유지됨</strong></p><pre><code class="language-yaml">{{- $global := .Values.global }}
+    ...</code></pre><p><code>range</code> 블록 안 첫 번째 순회에서 <code>.</code>은 <code>{name: static-deploy1, containerImage: busybox, ...}</code> 이 객체 자체가 됨. 그래서 안에서는 <code>.name</code>, <code>.containerImage</code>라고 바로 쓰면 됨 (<code>.Values.deploy.name</code>이 아니라!).</p><p><strong>3. 문제: </strong><code>range</code><strong> 안에서는 </strong><code>.Values</code><strong>가 사라져.</strong></p><p><code>.</code>이 리스트 항목으로 바뀌어버렸으니까, <code>range</code> 블록 안에서 <code>.Values.global.replicas</code>라고 쓰면 에러 남. 왜냐하면 지금 <code>.</code>은 <code>{name: ..., containerImage: ...}</code> 객체인데, 이 객체 안엔 <code>Values</code>라는 키가 없기때문.</p><p><strong>4. 그래서 </strong><code>$변수</code><strong>가 필요함.</strong></p><p>Go 템플릿에서 <code>$</code>로 시작하는 이름은 <strong>사용자가 선언한 변수</strong>고, <code>range</code>/<code>with</code>가 <code>.</code>을 바꿔도 <strong>변수 값은 그대로 유지됨</strong></p><pre><code class="language-yaml">{{- $global := .Values.global }}
 {{- range .Values.deploy }}
 replicas: {{ $global.replicas }}
 name: {{ .name }}
-{{- end }}
-</code></pre><ul class="tight" data-tight="true"><li><p><code>range</code> 밖에서 <code>$global</code>에 <code>.Values.global</code>을 미리 담아둠</p></li><li><p><code>range</code> 안에서 <code>.</code>은 리스트 항목(바뀜), <code>$global</code>은 안 바뀌고 그대로 접근 가능</p></li></ul><p>(참고로 <code>$</code> 하나만 쓰면 "최상위 루트 컨텍스트"를 가리키는 특수 변수라서, <code>range</code> 안에서도 언제든 <code>$.Values.global.replicas</code>라고 쓸 수도 잇음. <code>$global</code>을 미리 빼두는 건 그냥 더 짧게 쓰기 위한 관례.)</p>
+{{- end }}</code></pre><ul class="tight" data-tight="true"><li><p><code>range</code> 밖에서 <code>$global</code>에 <code>.Values.global</code>을 미리 담아둠</p></li><li><p><code>range</code> 안에서 <code>.</code>은 리스트 항목(바뀜), <code>$global</code>은 안 바뀌고 그대로 접근 가능</p></li></ul><p>(참고로 <code>$</code> 하나만 쓰면 "최상위 루트 컨텍스트"를 가리키는 특수 변수라서, <code>range</code> 안에서도 언제든 <code>$.Values.global.replicas</code>라고 쓸 수도 잇음. <code>$global</code>을 미리 빼두는 건 그냥 더 짧게 쓰기 위한 관례.)</p>
 </div>
 
 #### 2.1.4.1. `deploy.yaml` (변수화된 템플릿) ver.1
@@ -803,19 +796,16 @@ kind: Deployment
 {{- range .Values.deploy}}
 metadata: ...
 spec: ...
-{{- end }}
-</code></pre><p>이러면 <code>apiVersion</code>/<code>kind</code>는 딱 한 번만 찍히고, <code>metadata</code>/<code>spec</code>이 3번 반복돼서 붙어버려. 근데 우리가 만들고 싶은 건 <strong>완전히 독립된 Deployment 문서 3개</strong>잖아. 각 문서는 <code>apiVersion</code>, <code>kind</code>, <code>metadata</code>, <code>spec</code>을 전부 다 가지고 있어야 하고, 문서 사이에 <code>---</code> 구분자도 있어야 해.</p><p>→ <code>apiVersion</code>, <code>kind</code>를 <code>range</code> <strong>안으로</strong> 옮기고, 각 반복 시작 부분에 <code>---</code>를 넣어야 해. (<code>range</code> 시작 직후에 <code>---</code>를 두면 3번 다 잘 찍혀.)</p><p><strong>3. </strong><code>args: {{ .args }}</code></p><p><code>command</code>는 <code>toYaml .command | nindent 8</code>로 잘 처리했는데, <code>args</code>는 그냥 <code>{{ .args }}</code>로만 되어 있어. <code>.args</code>도 리스트니까 <code>command</code>랑 똑같은 방식으로 처리해야 하지 않을까? 왜 그런지 이유도 한번 생각해보고 고쳐봐.</p>
+{{- end }}</code></pre><p>이러면 <code>apiVersion</code>/<code>kind</code>는 딱 한 번만 찍히고, <code>metadata</code>/<code>spec</code>이 3번 반복돼서 붙어버려. 근데 우리가 만들고 싶은 건 <strong>완전히 독립된 Deployment 문서 3개</strong>잖아. 각 문서는 <code>apiVersion</code>, <code>kind</code>, <code>metadata</code>, <code>spec</code>을 전부 다 가지고 있어야 하고, 문서 사이에 <code>---</code> 구분자도 있어야 해.</p><p>→ <code>apiVersion</code>, <code>kind</code>를 <code>range</code> <strong>안으로</strong> 옮기고, 각 반복 시작 부분에 <code>---</code>를 넣어야 해. (<code>range</code> 시작 직후에 <code>---</code>를 두면 3번 다 잘 찍혀.)</p><p><strong>3. </strong><code>args: {{ .args }}</code></p><p><code>command</code>는 <code>toYaml .command | nindent 8</code>로 잘 처리했는데, <code>args</code>는 그냥 <code>{{ .args }}</code>로만 되어 있어. <code>.args</code>도 리스트니까 <code>command</code>랑 똑같은 방식으로 처리해야 하지 않을까? 왜 그런지 이유도 한번 생각해보고 고쳐봐.</p>
 </div>
 
 <div color="red" data-type="callout" data-color="red" class="callout callout-red">
 <p>❓<code>toYaml</code><strong> / </strong><code>nindent</code><strong>가 왜 필요한지</strong></p><p><code>.command</code> 값은 Helm 내부적으로 리스트(배열) 객체야. 이걸 그냥 <code>{{ .command }}</code>라고 찍으면 Go 템플릿 기본 문자열 변환이 적용돼서 <code>[sh -c echo ...]</code> 같은 이상한 형태로 나와. YAML이 인식하는 리스트 문법이 아니야.</p><p><code>toYaml</code>은 "이 값을 YAML 문법에 맞는 텍스트로 바꿔줘"라는 Helm 함수야. <code>toYaml .command</code>를 하면:</p><pre><code>- sh
 - -c
-- echo "Platform as a service!" &gt; /mnt/k8s-1.log &amp;&amp; sleep 3600
-</code></pre><p>이렇게 각 항목이 <code>-</code> 로 시작하는 제대로 된 YAML 리스트 텍스트(문자열)로 변환돼.</p><p>근데 이 텍스트를 그냥 <code>command:</code> 뒤에 붙이면 들여쓰기가 하나도 안 된 상태(맨 왼쪽 시작)라 문제가 생겨. <code>nindent 8</code>은 두 가지 일을 해: (1) 앞에 줄바꿈을 하나 넣고 (2) 모든 줄 앞에 8칸 공백을 붙여줘. 그래서 결과가:</p><pre><code class="language-yaml">command:
+- echo "Platform as a service!" &gt; /mnt/k8s-1.log &amp;&amp; sleep 3600</code></pre><p>이렇게 각 항목이 <code>-</code> 로 시작하는 제대로 된 YAML 리스트 텍스트(문자열)로 변환돼.</p><p>근데 이 텍스트를 그냥 <code>command:</code> 뒤에 붙이면 들여쓰기가 하나도 안 된 상태(맨 왼쪽 시작)라 문제가 생겨. <code>nindent 8</code>은 두 가지 일을 해: (1) 앞에 줄바꿈을 하나 넣고 (2) 모든 줄 앞에 8칸 공백을 붙여줘. 그래서 결과가:</p><pre><code class="language-yaml">command:
         - sh
         - -c
-        - echo "..."
-</code></pre><p>이렇게 <code>command:</code> 키 밑에 제대로 들여쓰기된 블록으로 들어가. (8인 이유는 이 템플릿에서 <code>command:</code>가 8칸 들여쓰기 위치에 있어서, 그 리스트 항목들도 같은 열에 맞춘 거야.)</p>
+        - echo "..."</code></pre><p>이렇게 <code>command:</code> 키 밑에 제대로 들여쓰기된 블록으로 들어가. (8인 이유는 이 템플릿에서 <code>command:</code>가 8칸 들여쓰기 위치에 있어서, 그 리스트 항목들도 같은 열에 맞춘 거야.)</p>
 </div>
 
 <div color="red" data-type="callout" data-color="red" class="callout callout-red">
@@ -863,7 +853,6 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .claimName }}
 {{- end }}
-
 ```
 
 ## 2.2. 풀이과정 (pvc)
@@ -1014,8 +1003,7 @@ volumeBindingMode: Immediate
   - pvName: k8s-pv2
     claimName: k8s-pvc2
     storage: 2G
-    ...
-</code></pre><p>여기서 리스트 항목 하나("세트")는 <code>pv1</code>과 <code>pvc1</code> 둘 다에 필요한 값을 <strong>한꺼번에</strong> 담고 있어. 그리고 템플릿에서는:</p><pre><code class="language-yaml">{{- range .Values.volumes }}
+    ...</code></pre><p>여기서 리스트 항목 하나("세트")는 <code>pv1</code>과 <code>pvc1</code> 둘 다에 필요한 값을 <strong>한꺼번에</strong> 담고 있어. 그리고 템플릿에서는:</p><pre><code class="language-yaml">{{- range .Values.volumes }}
 ---
 kind: PersistentVolume
 ...
@@ -1026,8 +1014,7 @@ kind: PersistentVolumeClaim
 ...
   name: {{ .claimName }}
   ...
-{{- end }}
-</code></pre><p>이렇게 <code>range</code> 한 번 반복(iteration)마다 <strong>PV 하나 + PVC 하나, 총 2개의 리소스</strong>를 찍어내는 거야. Deployment 때는 "1개 항목 → 1개 리소스"였는데, 이번엔 "1개 항목 → 2개 리소스(PV+PVC)"인 거지. <code>range</code>는 반복 횟수만 정할 뿐, 그 안에서 YAML 문서를 몇 개 찍든 자유야.</p>
+{{- end }}</code></pre><p>이렇게 <code>range</code> 한 번 반복(iteration)마다 <strong>PV 하나 + PVC 하나, 총 2개의 리소스</strong>를 찍어내는 거야. Deployment 때는 "1개 항목 → 1개 리소스"였는데, 이번엔 "1개 항목 → 2개 리소스(PV+PVC)"인 거지. <code>range</code>는 반복 횟수만 정할 뿐, 그 안에서 YAML 문서를 몇 개 찍든 자유야.</p>
 </div>
 
 <div color="yellow" data-type="callout" data-color="yellow" class="callout callout-yellow">
