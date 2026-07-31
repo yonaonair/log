@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { FileText, Star, Eye, Trash2, Search, Loader2 } from "lucide-react";
+import { FileText, Star, Eye, Trash2, Search, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+
+const POSTS_PER_PAGE = 10;
 
 interface Post {
   slug: string;
@@ -16,12 +18,17 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     fetch("/api/admin/posts")
       .then(r => r.json())
       .then(data => { setPosts(data); setLoading(false); });
   }, []);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, filterDraft]);
 
   const filtered = posts.filter(p => {
     if (filterDraft !== undefined && p.draft !== filterDraft) return false;
@@ -30,6 +37,13 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
       p.tags.some(t => t.includes(query.toLowerCase()))
     );
   });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
+  const currentPage = Math.min(page, totalPages);
+  const paged = filtered.slice(
+    (currentPage - 1) * POSTS_PER_PAGE,
+    currentPage * POSTS_PER_PAGE
+  );
 
   const handleDelete = async (slug: string, title: string) => {
     if (!confirm(`"${title}" 글을 삭제할까요?`)) return;
@@ -66,7 +80,7 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
         </div>
       ) : (
         <ul className="post-items">
-          {filtered.map(p => (
+          {paged.map(p => (
             <li key={p.slug} className="post-item">
               <a href={`/admin/edit/${p.slug}`} className="post-item-link">
                 <div className="post-item-main">
@@ -106,6 +120,26 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
             </li>
           ))}
         </ul>
+      )}
+
+      {totalPages > 1 && (
+        <div className="post-list-pagination">
+          <button
+            className="pagination-btn"
+            onClick={() => setPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+          >
+            <ChevronLeft size={15} />
+          </button>
+          <span className="pagination-status">{currentPage} / {totalPages}</span>
+          <button
+            className="pagination-btn"
+            onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+          >
+            <ChevronRight size={15} />
+          </button>
+        </div>
       )}
     </div>
   );
