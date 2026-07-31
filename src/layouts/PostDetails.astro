@@ -7,6 +7,7 @@ import Tag from "@/components/Tag.astro";
 import Datetime from "@/components/Datetime.astro";
 import EditPost from "@/components/EditPost.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
+import Comments from "@/components/Comments.astro";
 import BackButton from "@/components/BackButton.astro";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
@@ -122,6 +123,10 @@ const nextPost =
     </ul>
 
     <ShareLinks />
+
+    <hr class="my-6 border-dashed" />
+
+    <Comments />
 
     <hr class="my-6 border-dashed" />
 

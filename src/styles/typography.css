@@ -253,6 +253,82 @@
     .custom-image-caption {
       @apply text-center text-sm text-foreground/60 italic;
     }
+
+    /* ===== Bookmark Card ===== */
+    .bookmark-card {
+      display: flex;
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      margin: 1.5em 0;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: color-mix(in srgb, var(--color-foreground) 2%, transparent);
+    }
+    .bookmark-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: 0 2px 12px color-mix(in srgb, var(--color-foreground) 8%, transparent);
+    }
+    .bookmark-body {
+      flex: 1;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .bookmark-site {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .bookmark-favicon {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      margin: 0;
+      border-radius: 0;
+    }
+    .bookmark-site span {
+      font-size: 0.75rem;
+      color: color-mix(in srgb, var(--color-foreground) 55%, transparent);
+    }
+    .bookmark-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bookmark-desc {
+      font-size: 0.8125rem;
+      color: color-mix(in srgb, var(--color-foreground) 65%, transparent);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .bookmark-url {
+      font-size: 0.6875rem;
+      color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bookmark-img {
+      width: 140px;
+      flex-shrink: 0;
+    }
+    .bookmark-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+      border-radius: 0;
+    }
   }
 
   /* ===== Quote Highlight Marks ===== */

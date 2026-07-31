@@ -3,8 +3,10 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import remarkToc from "remark-toc";
 import remarkCollapse from "remark-collapse";
+import rehypeRaw from "rehype-raw";
 import { rehypeHighlightQuotes } from "./src/utils/rehypeHighlightQuotes";
 import { rehypeLowlight } from "./src/utils/rehypeLowlight";
+import { rehypeBookmarkCard } from "./src/utils/rehypeBookmarkCard";
 import { SITE } from "./src/config";
 import vercel from "@astrojs/vercel";
 import react from "@astrojs/react";
@@ -26,7 +28,15 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]],
-    rehypePlugins: [rehypeHighlightQuotes, rehypeLowlight],
+    rehypePlugins: [
+      // Astro's own raw-HTML expansion runs after user rehype plugins, so
+      // bookmark/callout <div> blocks embedded in markdown are still opaque
+      // "raw" nodes at this point — expand them into real elements first.
+      rehypeRaw,
+      rehypeHighlightQuotes,
+      rehypeLowlight,
+      rehypeBookmarkCard,
+    ],
   },
   vite: {
     plugins: [
