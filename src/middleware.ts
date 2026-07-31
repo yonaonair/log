@@ -1,6 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 
-const PROTECTED = /^\/admin(\/|$)/;
+const PROTECTED = /^\/(admin|api\/admin)(\/|$)/;
 const PUBLIC = ["/admin/login", "/api/admin/auth"];
 
 export const onRequest = defineMiddleware(async ({ request, cookies, redirect }, next) => {
