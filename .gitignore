@@ -19,6 +19,7 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+astro blog.env
 
 # macOS-specific files
 .DS_Store
@@ -33,3 +34,6 @@ public/pagefind
 
 # .vercel
 .vercel/
+
+# claude 
+.claude/
