@@ -1,8 +1,15 @@
 import React, { useState, useEffect, useRef } from "react";
 import type { Editor } from "@tiptap/core";
 import {
-  ArrowUp, ArrowDown, ArrowLeft, ArrowRight,
-  Trash2, Merge, Split, Grid2x2, TableProperties,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Trash2,
+  Merge,
+  Split,
+  Grid2x2,
+  TableProperties,
 } from "lucide-react";
 
 interface Props {
@@ -58,7 +65,10 @@ export default function TableToolbar({ editor }: Props) {
   ) => (
     <button
       className={`tbl-btn ${disabled ? "tbl-btn-disabled" : ""} ${danger ? "tbl-btn-danger" : ""}`}
-      onMouseDown={e => { e.preventDefault(); if (!disabled) onClick(); }}
+      onMouseDown={e => {
+        e.preventDefault();
+        if (!disabled) onClick();
+      }}
       title={label}
       disabled={disabled}
     >
@@ -75,9 +85,23 @@ export default function TableToolbar({ editor }: Props) {
       {/* Row */}
       <div className="tbl-group">
         <span className="tbl-group-label">행</span>
-        {btn(() => editor.chain().focus().addRowBefore().run(), <ArrowUp size={13} />, "위에 행 추가")}
-        {btn(() => editor.chain().focus().addRowAfter().run(), <ArrowDown size={13} />, "아래에 행 추가")}
-        {btn(() => editor.chain().focus().deleteRow().run(), <Trash2 size={13} />, "행 삭제", false, true)}
+        {btn(
+          () => editor.chain().focus().addRowBefore().run(),
+          <ArrowUp size={13} />,
+          "위에 행 추가"
+        )}
+        {btn(
+          () => editor.chain().focus().addRowAfter().run(),
+          <ArrowDown size={13} />,
+          "아래에 행 추가"
+        )}
+        {btn(
+          () => editor.chain().focus().deleteRow().run(),
+          <Trash2 size={13} />,
+          "행 삭제",
+          false,
+          true
+        )}
       </div>
 
       <div className="tbl-divider" />
@@ -85,9 +109,23 @@ export default function TableToolbar({ editor }: Props) {
       {/* Column */}
       <div className="tbl-group">
         <span className="tbl-group-label">열</span>
-        {btn(() => editor.chain().focus().addColumnBefore().run(), <ArrowLeft size={13} />, "왼쪽에 열 추가")}
-        {btn(() => editor.chain().focus().addColumnAfter().run(), <ArrowRight size={13} />, "오른쪽에 열 추가")}
-        {btn(() => editor.chain().focus().deleteColumn().run(), <Trash2 size={13} />, "열 삭제", false, true)}
+        {btn(
+          () => editor.chain().focus().addColumnBefore().run(),
+          <ArrowLeft size={13} />,
+          "왼쪽에 열 추가"
+        )}
+        {btn(
+          () => editor.chain().focus().addColumnAfter().run(),
+          <ArrowRight size={13} />,
+          "오른쪽에 열 추가"
+        )}
+        {btn(
+          () => editor.chain().focus().deleteColumn().run(),
+          <Trash2 size={13} />,
+          "열 삭제",
+          false,
+          true
+        )}
       </div>
 
       <div className="tbl-divider" />
@@ -124,7 +162,10 @@ export default function TableToolbar({ editor }: Props) {
       {/* Delete table */}
       {btn(
         () => editor.chain().focus().deleteTable().run(),
-        <><Trash2 size={13} /><span style={{ fontSize: 11, marginLeft: 3 }}>표 삭제</span></>,
+        <>
+          <Trash2 size={13} />
+          <span style={{ fontSize: 11, marginLeft: 3 }}>표 삭제</span>
+        </>,
         "표 전체 삭제",
         false,
         true

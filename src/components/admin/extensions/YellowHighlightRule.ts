@@ -17,7 +17,12 @@ export const HlYellow = Mark.create({
   addStorage() {
     return {
       markdown: {
-        serialize: { open: '"', close: '"', mixable: true, expelEnclosingWhitespace: true },
+        serialize: {
+          open: '"',
+          close: '"',
+          mixable: true,
+          expelEnclosingWhitespace: true,
+        },
         parse: {},
       },
     };
@@ -39,7 +44,12 @@ export const HlBlue = Mark.create({
   addStorage() {
     return {
       markdown: {
-        serialize: { open: "'", close: "'", mixable: true, expelEnclosingWhitespace: true },
+        serialize: {
+          open: "'",
+          close: "'",
+          mixable: true,
+          expelEnclosingWhitespace: true,
+        },
         parse: {},
       },
     };
@@ -61,7 +71,11 @@ export const HlInputRules = Extension.create({
           if (!text) return;
           chain()
             .deleteRange(range)
-            .insertContent({ type: "text", text, marks: [{ type: "hlYellow" }] })
+            .insertContent({
+              type: "text",
+              text,
+              marks: [{ type: "hlYellow" }],
+            })
             .run();
         },
       }),

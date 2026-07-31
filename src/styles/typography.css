@@ -133,7 +133,11 @@
         }
         th {
           @apply px-4 py-3 text-left font-semibold text-foreground/90;
-          background: color-mix(in srgb, var(--color-foreground) 4%, transparent);
+          background: color-mix(
+            in srgb,
+            var(--color-foreground) 4%,
+            transparent
+          );
           white-space: nowrap;
         }
       }
@@ -159,9 +163,15 @@
             padding-left: 1.6em;
             margin: 0.25em 0;
           }
-          ul { list-style-type: "▪  "; }
-          ul ul { list-style-type: "▫  "; }
-          ul ul ul { list-style-type: "▸  "; }
+          ul {
+            list-style-type: "▪  ";
+          }
+          ul ul {
+            list-style-type: "▫  ";
+          }
+          ul ul ul {
+            list-style-type: "▸  ";
+          }
           li {
             margin: 0.25em 0;
             line-height: 1.7;
@@ -216,33 +226,82 @@
     }
 
     /* 색상 변형 */
-    .callout-blue   { background: #eff6ff; border-color: #bfdbfe; }
-    .callout-green  { background: #f0fdf4; border-color: #bbf7d0; }
-    .callout-yellow { background: #fffbeb; border-color: #fde68a; }
-    .callout-red    { background: #fef2f2; border-color: #fecaca; }
-    .callout-purple { background: #faf5ff; border-color: #e9d5ff; }
-    .callout-gray   { background: #f5f5f5; border-color: #e5e5e5; }
+    .callout-blue {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .callout-green {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .callout-yellow {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .callout-red {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .callout-purple {
+      background: #faf5ff;
+      border-color: #e9d5ff;
+    }
+    .callout-gray {
+      background: #f5f5f5;
+      border-color: #e5e5e5;
+    }
 
     /* 다크모드 색상 */
-    html[data-theme="dark"] .callout-blue   { background: #1e3a5f; border-color: #3b82f6; }
-    html[data-theme="dark"] .callout-green  { background: #14532d; border-color: #22c55e; }
-    html[data-theme="dark"] .callout-yellow { background: #422006; border-color: #eab308; }
-    html[data-theme="dark"] .callout-red    { background: #450a0a; border-color: #ef4444; }
-    html[data-theme="dark"] .callout-purple { background: #3b0764; border-color: #a855f7; }
-    html[data-theme="dark"] .callout-gray   { background: #1f2937; border-color: #6b7280; }
+    html[data-theme="dark"] .callout-blue {
+      background: #1e3a5f;
+      border-color: #3b82f6;
+    }
+    html[data-theme="dark"] .callout-green {
+      background: #14532d;
+      border-color: #22c55e;
+    }
+    html[data-theme="dark"] .callout-yellow {
+      background: #422006;
+      border-color: #eab308;
+    }
+    html[data-theme="dark"] .callout-red {
+      background: #450a0a;
+      border-color: #ef4444;
+    }
+    html[data-theme="dark"] .callout-purple {
+      background: #3b0764;
+      border-color: #a855f7;
+    }
+    html[data-theme="dark"] .callout-gray {
+      background: #1f2937;
+      border-color: #6b7280;
+    }
 
     /* 콜아웃 내부 여백 정규화 */
-    .callout > *:first-child { margin-top: 0; }
-    .callout > *:last-child  { margin-bottom: 0; }
-    .callout p { margin: 0.35em 0; }
+    .callout > *:first-child {
+      margin-top: 0;
+    }
+    .callout > *:last-child {
+      margin-bottom: 0;
+    }
+    .callout p {
+      margin: 0.35em 0;
+    }
     .callout ul,
     .callout ol {
       padding-left: 1.4em;
       margin: 0.4em 0;
     }
-    .callout li { margin: 0.2em 0; }
-    .callout-icon { display: none; }   /* legacy keystatic 아이콘 숨김 */
-    .callout-content { all: unset; display: block; }
+    .callout li {
+      margin: 0.2em 0;
+    }
+    .callout-icon {
+      display: none;
+    } /* legacy keystatic 아이콘 숨김 */
+    .callout-content {
+      all: unset;
+      display: block;
+    }
 
     .custom-image-container {
       @apply my-10 flex flex-col items-center;
@@ -263,12 +322,15 @@
       text-decoration: none;
       color: inherit;
       margin: 1.5em 0;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
       background: color-mix(in srgb, var(--color-foreground) 2%, transparent);
     }
     .bookmark-card:hover {
       border-color: var(--color-accent);
-      box-shadow: 0 2px 12px color-mix(in srgb, var(--color-foreground) 8%, transparent);
+      box-shadow: 0 2px 12px
+        color-mix(in srgb, var(--color-foreground) 8%, transparent);
     }
     .bookmark-body {
       flex: 1;
@@ -368,7 +430,6 @@
     @apply bg-transparent p-0;
     color: inherit;
   }
-
 }
 
 /* [에디터 내부 순서 있는 목록(OL) 3단계 순환 스타일] */

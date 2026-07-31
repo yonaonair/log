@@ -7,7 +7,7 @@ const FILE_PATH = path.resolve("src/config.ts");
 const REPO_PATH = "src/config.ts";
 
 function extractString(src: string, key: string): string {
-  return src.match(new RegExp(`${key}:\\s*"([^"]*)"`)) ?.[1] ?? "";
+  return src.match(new RegExp(`${key}:\\s*"([^"]*)"`))?.[1] ?? "";
 }
 function extractBool(src: string, key: string): boolean {
   return src.match(new RegExp(`${key}:\\s*(true|false)`))?.[1] === "true";
@@ -43,28 +43,48 @@ export const GET: APIRoute = async () => {
     lang: extractString(src, "lang"),
     timezone: extractString(src, "timezone"),
   };
-  return new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify(data), {
+    headers: { "Content-Type": "application/json" },
+  });
 };
 
 export const PUT: APIRoute = async ({ request }) => {
   const body = await request.json();
   let src = await fs.readFile(FILE_PATH, "utf-8");
 
-  const strings = ["website", "author", "profile", "desc", "title", "lang", "timezone"];
+  const strings = [
+    "website",
+    "author",
+    "profile",
+    "desc",
+    "title",
+    "lang",
+    "timezone",
+  ];
   const bools = ["showArchives", "showAbout", "showBackButton"];
   const numbers = ["postPerIndex", "postPerPage"];
 
   for (const key of strings) {
-    if (body[key] !== undefined) src = replaceString(src, key, String(body[key]));
+    if (body[key] !== undefined)
+      src = replaceString(src, key, String(body[key]));
   }
   for (const key of bools) {
-    if (body[key] !== undefined) src = replaceBool(src, key, Boolean(body[key]));
+    if (body[key] !== undefined)
+      src = replaceBool(src, key, Boolean(body[key]));
   }
   for (const key of numbers) {
-    if (body[key] !== undefined) src = replaceNumber(src, key, Number(body[key]));
+    if (body[key] !== undefined)
+      src = replaceNumber(src, key, Number(body[key]));
   }
 
   const sha = await ghGetSHA(REPO_PATH);
-  await ghPutFile(REPO_PATH, src, "config: update site settings", sha ?? undefined);
-  return new Response(JSON.stringify({ ok: true }), { headers: { "Content-Type": "application/json" } });
+  await ghPutFile(
+    REPO_PATH,
+    src,
+    "config: update site settings",
+    sha ?? undefined
+  );
+  return new Response(JSON.stringify({ ok: true }), {
+    headers: { "Content-Type": "application/json" },
+  });
 };

@@ -21,6 +21,13 @@ export const PUT: APIRoute = async ({ request }) => {
   const { frontmatter, body } = await request.json();
   const content = `---\n${frontmatter}\n---\n\n${body}\n`;
   const sha = await ghGetSHA(REPO_PATH);
-  await ghPutFile(REPO_PATH, content, "content: update about page", sha ?? undefined);
-  return new Response(JSON.stringify({ ok: true }), { headers: { "Content-Type": "application/json" } });
+  await ghPutFile(
+    REPO_PATH,
+    content,
+    "content: update about page",
+    sha ?? undefined
+  );
+  return new Response(JSON.stringify({ ok: true }), {
+    headers: { "Content-Type": "application/json" },
+  });
 };

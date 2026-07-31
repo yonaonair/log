@@ -2,7 +2,12 @@ import type { APIRoute } from "astro";
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
-import { ghGetSHA, ghPutFile, ghDeleteFile, toRepoPath } from "../../../../utils/github";
+import {
+  ghGetSHA,
+  ghPutFile,
+  ghDeleteFile,
+  toRepoPath,
+} from "../../../../utils/github";
 
 const BLOG_DIR = path.resolve("src/data/blog");
 
@@ -48,11 +53,22 @@ export const PUT: APIRoute = async ({ params, request }) => {
   if (!slug) return new Response("not found", { status: 404 });
 
   const body = await request.json();
-  const { title, description, tags, featured, draft, pubDatetime, content, author, series, category, newSlug } = body;
+  const {
+    title,
+    description,
+    tags,
+    featured,
+    draft,
+    pubDatetime,
+    content,
+    author,
+    series,
+    category,
+    newSlug,
+  } = body;
 
   const existingPath = await findFile(slug);
   const targetSlug = newSlug ?? slug;
-  const targetPath = path.join(BLOG_DIR, `${targetSlug}.md`);
 
   const frontmatter: Record<string, unknown> = {
     title,
@@ -73,16 +89,30 @@ export const PUT: APIRoute = async ({ params, request }) => {
 
   if (slug !== targetSlug) {
     // slug 변경: 새 파일 생성 후 기존 파일 삭제
-    await ghPutFile(newRepoPath, fileContent, `post: rename ${slug} → ${targetSlug}`);
+    await ghPutFile(
+      newRepoPath,
+      fileContent,
+      `post: rename ${slug} → ${targetSlug}`
+    );
     if (existingPath) {
       const oldRepoPath = toRepoPath(existingPath);
       const oldSHA = await ghGetSHA(oldRepoPath);
-      if (oldSHA) await ghDeleteFile(oldRepoPath, oldSHA, `post: remove ${slug} (renamed)`);
+      if (oldSHA)
+        await ghDeleteFile(
+          oldRepoPath,
+          oldSHA,
+          `post: remove ${slug} (renamed)`
+        );
     }
   } else {
     const repoPath = existingPath ? toRepoPath(existingPath) : newRepoPath;
     const sha = await ghGetSHA(repoPath);
-    await ghPutFile(repoPath, fileContent, `post: update ${slug}`, sha ?? undefined);
+    await ghPutFile(
+      repoPath,
+      fileContent,
+      `post: update ${slug}`,
+      sha ?? undefined
+    );
   }
 
   return new Response(JSON.stringify({ slug: targetSlug }), {

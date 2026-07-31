@@ -1,8 +1,12 @@
 import { Node, mergeAttributes, InputRule } from "@tiptap/core";
-import { ReactNodeViewRenderer, NodeViewWrapper } from "@tiptap/react";
+import {
+  ReactNodeViewRenderer,
+  NodeViewWrapper,
+  type NodeViewProps,
+} from "@tiptap/react";
 import React from "react";
 
-const WikiLinkView = ({ node }: any) => {
+const WikiLinkView = ({ node }: NodeViewProps) => {
   const title = node.attrs.title as string;
   const slug = title
     .toLowerCase()
@@ -46,11 +50,15 @@ export const WikiLink = Node.create({
       .trim()
       .replace(/\s+/g, "-")
       .replace(/[^a-z0-9가-힣-]/g, "");
-    return ["a", mergeAttributes(HTMLAttributes, {
-      "data-wikilink": "",
-      href: `/posts/${slug}`,
-      class: "wiki-link",
-    }), `[[${HTMLAttributes.title}]]`];
+    return [
+      "a",
+      mergeAttributes(HTMLAttributes, {
+        "data-wikilink": "",
+        href: `/posts/${slug}`,
+        class: "wiki-link",
+      }),
+      `[[${HTMLAttributes.title}]]`,
+    ];
   },
 
   addInputRules() {

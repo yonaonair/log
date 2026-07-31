@@ -41,10 +41,7 @@ export function rehypeLowlight() {
       // Apply hljs class to pre
       node.properties = {
         ...node.properties,
-        className: [
-          "hljs",
-          ...(detected ? [`language-${detected}`] : []),
-        ],
+        className: ["hljs", ...(detected ? [`language-${detected}`] : [])],
       };
 
       // Replace code content with highlighted HAST children
@@ -58,7 +55,8 @@ function extractText(nodes: ElementContent[]): string {
   return nodes
     .map(n => {
       if (n.type === "text") return n.value;
-      if (n.type === "element") return extractText(n.children as ElementContent[]);
+      if (n.type === "element")
+        return extractText(n.children as ElementContent[]);
       return "";
     })
     .join("");

@@ -1,8 +1,12 @@
 import { Node, mergeAttributes } from "@tiptap/core";
-import { ReactNodeViewRenderer, NodeViewWrapper } from "@tiptap/react";
+import {
+  ReactNodeViewRenderer,
+  NodeViewWrapper,
+  type NodeViewProps,
+} from "@tiptap/react";
 import React from "react";
 
-const BookmarkView = ({ node, selected }: any) => {
+const BookmarkView = ({ node, selected }: NodeViewProps) => {
   const { url, title, description, image, siteName, favicon } = node.attrs;
   return (
     <NodeViewWrapper data-drag-handle>
@@ -16,7 +20,9 @@ const BookmarkView = ({ node, selected }: any) => {
       >
         <div className="bookmark-body">
           <div className="bookmark-site">
-            {favicon && <img src={favicon} alt="" className="bookmark-favicon" />}
+            {favicon && (
+              <img src={favicon} alt="" className="bookmark-favicon" />
+            )}
             <span>{siteName}</span>
           </div>
           <div className="bookmark-title">{title}</div>
@@ -55,7 +61,10 @@ export const Bookmark = Node.create({
   },
 
   renderHTML({ HTMLAttributes }) {
-    return ["div", mergeAttributes(HTMLAttributes, { "data-type": "bookmark" })];
+    return [
+      "div",
+      mergeAttributes(HTMLAttributes, { "data-type": "bookmark" }),
+    ];
   },
 
   addNodeView() {

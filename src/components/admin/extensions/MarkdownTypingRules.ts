@@ -15,7 +15,11 @@ export const MarkdownTypingRules = Extension.create({
           if (!text || !href) return;
           chain()
             .deleteRange(range)
-            .insertContent({ type: "text", text, marks: [{ type: "link", attrs: { href } }] })
+            .insertContent({
+              type: "text",
+              text,
+              marks: [{ type: "link", attrs: { href } }],
+            })
             .run();
         },
       }),
@@ -26,7 +30,10 @@ export const MarkdownTypingRules = Extension.create({
           if (!src) return;
           chain()
             .deleteRange(range)
-            .insertContent({ type: "image", attrs: { src, alt: alt ?? "", title: title ?? null } })
+            .insertContent({
+              type: "image",
+              attrs: { src, alt: alt ?? "", title: title ?? null },
+            })
             .run();
         },
       }),

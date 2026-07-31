@@ -29,7 +29,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   );
 }
 
-const { category, series } = Astro.params;
+const { series } = Astro.params;
 const { page, categoryName, seriesName } = Astro.props;
 ---
 

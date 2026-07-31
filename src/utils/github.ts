@@ -23,13 +23,20 @@ async function ghFetch(endpoint: string, init?: RequestInit) {
 
 export async function ghGetSHA(repoPath: string): Promise<string | null> {
   const { owner, repo, branch } = cfg();
-  const res = await ghFetch(`/repos/${owner}/${repo}/contents/${repoPath}?ref=${branch}`);
+  const res = await ghFetch(
+    `/repos/${owner}/${repo}/contents/${repoPath}?ref=${branch}`
+  );
   if (!res.ok) return null;
   const json = await res.json();
   return (json as { sha?: string }).sha ?? null;
 }
 
-export async function ghPutFile(repoPath: string, content: string, message: string, sha?: string) {
+export async function ghPutFile(
+  repoPath: string,
+  content: string,
+  message: string,
+  sha?: string
+) {
   const { owner, repo, branch } = cfg();
   const body: Record<string, unknown> = {
     message,
@@ -44,7 +51,11 @@ export async function ghPutFile(repoPath: string, content: string, message: stri
   if (!res.ok) throw new Error(await res.text());
 }
 
-export async function ghDeleteFile(repoPath: string, sha: string, message: string) {
+export async function ghDeleteFile(
+  repoPath: string,
+  sha: string,
+  message: string
+) {
   const { owner, repo, branch } = cfg();
   const res = await ghFetch(`/repos/${owner}/${repo}/contents/${repoPath}`, {
     method: "DELETE",

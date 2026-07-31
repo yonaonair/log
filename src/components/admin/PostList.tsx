@@ -1,5 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { FileText, Star, Eye, Trash2, Search, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  FileText,
+  Star,
+  Eye,
+  Trash2,
+  Search,
+  Loader2,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 const POSTS_PER_PAGE = 10;
 
@@ -23,7 +32,10 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
   useEffect(() => {
     fetch("/api/admin/posts")
       .then(r => r.json())
-      .then(data => { setPosts(data); setLoading(false); });
+      .then(data => {
+        setPosts(data);
+        setLoading(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -55,7 +67,11 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
 
   const fmt = (d: string | null) => {
     if (!d) return "";
-    return new Date(d).toLocaleDateString("ko-KR", { year: "numeric", month: "short", day: "numeric" });
+    return new Date(d).toLocaleDateString("ko-KR", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
   };
 
   return (
@@ -72,11 +88,17 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
       </div>
 
       {loading ? (
-        <div className="list-loading"><Loader2 size={20} className="spin" /> 불러오는 중…</div>
+        <div className="list-loading">
+          <Loader2 size={20} className="spin" /> 불러오는 중…
+        </div>
       ) : filtered.length === 0 ? (
         <div className="list-empty">
           <FileText size={32} />
-          <p>{query ? "검색 결과가 없습니다" : "글이 없습니다. 첫 번째 글을 작성해보세요!"}</p>
+          <p>
+            {query
+              ? "검색 결과가 없습니다"
+              : "글이 없습니다. 첫 번째 글을 작성해보세요!"}
+          </p>
         </div>
       ) : (
         <ul className="post-items">
@@ -89,11 +111,15 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
                     <span>{p.title || "제목 없음"}</span>
                     {p.draft && <span className="draft-badge">초안</span>}
                   </div>
-                  {p.description && <p className="post-item-desc">{p.description}</p>}
+                  {p.description && (
+                    <p className="post-item-desc">{p.description}</p>
+                  )}
                   <div className="post-item-meta">
                     <span className="post-date">{fmt(p.pubDatetime)}</span>
                     {p.tags.map(t => (
-                      <span key={t} className="post-tag">#{t}</span>
+                      <span key={t} className="post-tag">
+                        #{t}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -114,7 +140,11 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
                   onClick={() => handleDelete(p.slug, p.title)}
                   disabled={deleting === p.slug}
                 >
-                  {deleting === p.slug ? <Loader2 size={15} className="spin" /> : <Trash2 size={15} />}
+                  {deleting === p.slug ? (
+                    <Loader2 size={15} className="spin" />
+                  ) : (
+                    <Trash2 size={15} />
+                  )}
                 </button>
               </div>
             </li>
@@ -131,7 +161,9 @@ export default function PostList({ filterDraft }: { filterDraft?: boolean }) {
           >
             <ChevronLeft size={15} />
           </button>
-          <span className="pagination-status">{currentPage} / {totalPages}</span>
+          <span className="pagination-status">
+            {currentPage} / {totalPages}
+          </span>
           <button
             className="pagination-btn"
             onClick={() => setPage(p => Math.min(totalPages, p + 1))}

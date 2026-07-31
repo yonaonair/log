@@ -24,7 +24,11 @@ import TableToolbar from "./TableToolbar";
 import { MessageBubble } from "./extensions/MessageBubble";
 import { Bookmark } from "./extensions/Bookmark";
 import { Callout } from "./extensions/Callout";
-import { HlYellow, HlBlue, HlInputRules } from "./extensions/YellowHighlightRule";
+import {
+  HlYellow,
+  HlBlue,
+  HlInputRules,
+} from "./extensions/YellowHighlightRule";
 import { MermaidBlock } from "./extensions/MermaidBlock";
 import {
   SlashCommands,
@@ -325,7 +329,10 @@ export default function Editor({
     "idle" | "pending" | "saved"
   >("idle");
 
-  const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
+  const [toast, setToast] = useState<{
+    msg: string;
+    type: "success" | "error";
+  } | null>(null);
   const [showMore, setShowMore] = useState(false);
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const autoSaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -377,7 +384,11 @@ export default function Editor({
       CodeBlockLowlight.configure({ lowlight }),
       TextStyle,
       CharacterCount,
-      Markdown.configure({ html: true, tightLists: true, transformPastedText: true }),
+      Markdown.configure({
+        html: true,
+        tightLists: true,
+        transformPastedText: true,
+      }),
       MessageBubble,
       Bookmark,
       Callout,
@@ -514,18 +525,31 @@ export default function Editor({
         const toastMsg = isNew
           ? "글이 저장됐어요. 편집 페이지로 이동합니다."
           : publish
-          ? (meta.draft ? "발행됐어요!" : "업데이트됐어요!")
-          : "저장됐어요!";
+            ? meta.draft
+              ? "발행됐어요!"
+              : "업데이트됐어요!"
+            : "저장됐어요!";
         setToast({ msg: toastMsg, type: "success" });
         if (isNew) {
-          setTimeout(() => { window.location.href = `/admin/edit/${meta.slug}`; }, 1500);
+          setTimeout(() => {
+            window.location.href = `/admin/edit/${meta.slug}`;
+          }, 1500);
         } else {
-          setTimeout(() => { setSaveState("idle"); setToast(null); }, 3000);
+          setTimeout(() => {
+            setSaveState("idle");
+            setToast(null);
+          }, 3000);
         }
       } catch {
         setSaveState("error");
-        setToast({ msg: "저장에 실패했어요. 다시 시도해주세요.", type: "error" });
-        setTimeout(() => { setSaveState("idle"); setToast(null); }, 4000);
+        setToast({
+          msg: "저장에 실패했어요. 다시 시도해주세요.",
+          type: "error",
+        });
+        setTimeout(() => {
+          setSaveState("idle");
+          setToast(null);
+        }, 4000);
       }
     },
     [editor, meta, isNew, initialMeta?.slug]
@@ -675,8 +699,10 @@ export default function Editor({
               </>
             )}
           </span>
-          <span className={`editor-mode-badge ${isNew ? "editor-mode-badge--new" : ""}`}>
-            {isNew ? "새 글" : (meta.slug || "편집 중")}
+          <span
+            className={`editor-mode-badge ${isNew ? "editor-mode-badge--new" : ""}`}
+          >
+            {isNew ? "새 글" : meta.slug || "편집 중"}
           </span>
         </div>
 
@@ -1240,7 +1266,9 @@ export default function Editor({
               </label>
               <input
                 value={meta.category}
-                onChange={e => setMeta(m => ({ ...m, category: e.target.value }))}
+                onChange={e =>
+                  setMeta(m => ({ ...m, category: e.target.value }))
+                }
                 placeholder="예: Tech, Learning, Projects"
                 style={inputStyle}
               />

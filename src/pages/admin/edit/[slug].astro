@@ -12,7 +12,10 @@ const BLOG_DIR = path.resolve("src/data/blog");
 async function findFile(s: string, dir = BLOG_DIR): Promise<string | null> {
   for (const ext of [".md", ".mdx"]) {
     const p = path.join(dir, `${s}${ext}`);
-    try { await fs.access(p); return p; } catch {}
+    try {
+      await fs.access(p);
+      return p;
+    } catch {}
   }
   // Search subdirectories
   try {
@@ -40,7 +43,9 @@ const initialMeta = {
   tags: data.tags ?? [],
   featured: data.featured ?? false,
   draft: data.draft ?? false,
-  pubDatetime: data.pubDatetime ? new Date(data.pubDatetime).toISOString() : new Date().toISOString(),
+  pubDatetime: data.pubDatetime
+    ? new Date(data.pubDatetime).toISOString()
+    : new Date().toISOString(),
   author: data.author ?? "",
 };
 ---

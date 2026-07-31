@@ -64,7 +64,9 @@ export function rehypeBookmarkCard() {
           el("div", { className: ["bookmark-desc"] }, [text(description)])
         );
       }
-      bodyChildren.push(el("div", { className: ["bookmark-url"] }, [text(url)]));
+      bodyChildren.push(
+        el("div", { className: ["bookmark-url"] }, [text(url)])
+      );
 
       const children: ElementContent[] = [
         el("div", { className: ["bookmark-body"] }, bodyChildren),

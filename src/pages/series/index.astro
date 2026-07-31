@@ -41,7 +41,7 @@ const uncategorized = posts.filter(p => postFilter(p) && !p.data.series);
                     href={`/series/${category}/${series}/`}
                     class:list={[
                       "flex items-baseline gap-2 text-base",
-                      "opacity-80 hover:opacity-100 hover:text-accent",
+                      "opacity-80 hover:text-accent hover:opacity-100",
                       "focus-visible:text-accent",
                     ]}
                   >

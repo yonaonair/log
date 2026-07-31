@@ -1,29 +1,49 @@
 import { Node, mergeAttributes } from "@tiptap/core";
-import { ReactNodeViewRenderer, NodeViewWrapper } from "@tiptap/react";
+import {
+  ReactNodeViewRenderer,
+  NodeViewWrapper,
+  type NodeViewProps,
+} from "@tiptap/react";
 import React from "react";
 
-const MessageBubbleView = ({ node, updateAttributes, selected }: any) => {
+const MessageBubbleView = ({
+  node,
+  updateAttributes,
+  selected,
+}: NodeViewProps) => {
   const { side, text, sender } = node.attrs;
   return (
     <NodeViewWrapper className="message-bubble-wrapper" data-drag-handle>
-      <div className={`msg-thread-item msg-${side}`} style={{ outline: selected ? "2px solid #3b82f6" : "none", borderRadius: 12 }}>
+      <div
+        className={`msg-thread-item msg-${side}`}
+        style={{
+          outline: selected ? "2px solid #3b82f6" : "none",
+          borderRadius: 12,
+        }}
+      >
         {sender && <div className="msg-sender">{sender}</div>}
         <div
           className={`msg-bubble msg-bubble-${side}`}
           suppressContentEditableWarning
           contentEditable
-          onBlur={e => updateAttributes({ text: e.currentTarget.textContent ?? "" })}
+          onBlur={e =>
+            updateAttributes({ text: e.currentTarget.textContent ?? "" })
+          }
           dangerouslySetInnerHTML={{ __html: text }}
         />
         <div className="msg-controls">
           <button
             className={`msg-side-btn ${side === "left" ? "active" : ""}`}
             onClick={() => updateAttributes({ side: "left" })}
-          >← 왼쪽</button>
+          >
+            ← 왼쪽
+          </button>
           <button
             className={`msg-side-btn ${side === "right" ? "active" : ""}`}
             onClick={() => updateAttributes({ side: "right" })}
-          >오른쪽 →</button>
+          >
+            오른쪽 →
+          </button>
         </div>
       </div>
     </NodeViewWrapper>
@@ -51,7 +71,10 @@ export const MessageBubble = Node.create({
   renderHTML({ HTMLAttributes }) {
     return [
       "div",
-      mergeAttributes(HTMLAttributes, { "data-type": "message-bubble", class: `msg-bubble-${HTMLAttributes.side}` }),
+      mergeAttributes(HTMLAttributes, {
+        "data-type": "message-bubble",
+        class: `msg-bubble-${HTMLAttributes.side}`,
+      }),
       HTMLAttributes.text,
     ];
   },

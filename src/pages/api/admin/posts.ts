@@ -8,7 +8,9 @@ const BLOG_DIR = path.resolve("src/data/blog");
 
 export const GET: APIRoute = async () => {
   const files = await fs.readdir(BLOG_DIR, { recursive: true });
-  const mdFiles = files.filter(f => /\.(md|mdx)$/.test(f) && !path.basename(f).startsWith("_"));
+  const mdFiles = files.filter(
+    f => /\.(md|mdx)$/.test(f) && !path.basename(f).startsWith("_")
+  );
 
   const posts = await Promise.all(
     mdFiles.map(async f => {
@@ -45,7 +47,19 @@ export const GET: APIRoute = async () => {
 
 export const POST: APIRoute = async ({ request }) => {
   const body = await request.json();
-  const { title, slug, description, tags, featured, draft, pubDatetime, content, author, series, category } = body;
+  const {
+    title,
+    slug,
+    description,
+    tags,
+    featured,
+    draft,
+    pubDatetime,
+    content,
+    author,
+    series,
+    category,
+  } = body;
 
   if (!slug) return new Response("slug required", { status: 400 });
 
@@ -66,7 +80,12 @@ export const POST: APIRoute = async ({ request }) => {
   const fileContent = matter.stringify(content ?? "", frontmatter);
   const repoPath = `src/data/blog/${slug}.md`;
   const existingSHA = await ghGetSHA(repoPath);
-  await ghPutFile(repoPath, fileContent, `post: ${existingSHA ? "update" : "add"} ${slug}`, existingSHA ?? undefined);
+  await ghPutFile(
+    repoPath,
+    fileContent,
+    `post: ${existingSHA ? "update" : "add"} ${slug}`,
+    existingSHA ?? undefined
+  );
 
   return new Response(JSON.stringify({ slug }), {
     headers: { "Content-Type": "application/json" },

@@ -61,14 +61,14 @@ R2_PUBLIC_URL=
 
 ## Commands
 
-| Command              | Action                                             |
-| :-------------------- | :-------------------------------------------------- |
-| `npm install`          | Install dependencies                                |
-| `npm run dev`          | Start local dev server at `localhost:4321`          |
-| `npm run build`        | Build the production site to `./dist/`              |
-| `npm run preview`      | Preview the production build locally                |
-| `npm run format`       | Format code with Prettier                           |
-| `npm run lint`         | Lint with ESLint                                    |
+| Command           | Action                                     |
+| :---------------- | :----------------------------------------- |
+| `npm install`     | Install dependencies                       |
+| `npm run dev`     | Start local dev server at `localhost:4321` |
+| `npm run build`   | Build the production site to `./dist/`     |
+| `npm run preview` | Preview the production build locally       |
+| `npm run format`  | Format code with Prettier                  |
+| `npm run lint`    | Lint with ESLint                           |
 
 ## License
 

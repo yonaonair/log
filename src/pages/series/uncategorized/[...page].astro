@@ -26,10 +26,7 @@ const { page } = Astro.props;
 
 <Layout title={`분류 없음 | Series | ${SITE.title}`}>
   <Header />
-  <Main
-    pageTitle="분류 없음"
-    pageDesc="시리즈에 속하지 않은 글 목록"
-  >
+  <Main pageTitle="분류 없음" pageDesc="시리즈에 속하지 않은 글 목록">
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>

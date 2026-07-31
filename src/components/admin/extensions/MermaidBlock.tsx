@@ -10,7 +10,11 @@ const getMermaid = async (): Promise<MermaidType> => {
   if (!mermaidInstance) {
     const m = await import("mermaid");
     mermaidInstance = m.default;
-    mermaidInstance.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "loose" });
+    mermaidInstance.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+    });
   }
   return mermaidInstance;
 };
@@ -27,15 +31,32 @@ function MermaidView({ node, updateAttributes }: NodeViewProps) {
 
   // Render diagram when code changes (lazy-load mermaid, browser only)
   useEffect(() => {
-    if (!code.trim()) { setSvg(""); setRenderError(""); return; }
+    if (!code.trim()) {
+      setSvg("");
+      setRenderError("");
+      return;
+    }
     const id = `mermaid-${++mermaidCounter}`;
     let cancelled = false;
     getMermaid().then(m =>
-      m.render(id, code)
-        .then(({ svg }) => { if (!cancelled) { setSvg(svg); setRenderError(""); } })
-        .catch((e: Error) => { if (!cancelled) { setSvg(""); setRenderError(e.message ?? "렌더링 오류"); } })
+      m
+        .render(id, code)
+        .then(({ svg }) => {
+          if (!cancelled) {
+            setSvg(svg);
+            setRenderError("");
+          }
+        })
+        .catch((e: Error) => {
+          if (!cancelled) {
+            setSvg("");
+            setRenderError(e.message ?? "렌더링 오류");
+          }
+        })
     );
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [code]);
 
   const startEdit = useCallback(() => {
@@ -75,14 +96,21 @@ function MermaidView({ node, updateAttributes }: NodeViewProps) {
   const lineCount = editValue.split("\n").length;
 
   return (
-    <NodeViewWrapper as="div" contentEditable={false} className="mermaid-block-wrapper">
+    <NodeViewWrapper
+      as="div"
+      contentEditable={false}
+      className="mermaid-block-wrapper"
+    >
       {isEditing ? (
         <div className="mermaid-editor">
           <div className="mermaid-editor-header">
             <span className="mermaid-lang-label">mermaid</span>
             <button
               className="mermaid-render-btn"
-              onMouseDown={e => { e.preventDefault(); commitEdit(); }}
+              onMouseDown={e => {
+                e.preventDefault();
+                commitEdit();
+              }}
               title="렌더링 (Esc)"
             >
               렌더링
@@ -103,7 +131,7 @@ function MermaidView({ node, updateAttributes }: NodeViewProps) {
         </div>
       ) : (
         <div
-          className={`mermaid-diagram${renderError ? " mermaid-error" : ""}`}
+          className={`mermaid-diagram${renderError ? "mermaid-error" : ""}`}
           onClick={startEdit}
           title="클릭하여 편집"
         >
@@ -148,7 +176,7 @@ export const MermaidBlock = Node.create({
       {
         // Parse from CodeBlockLowlight HTML output (for loading from markdown)
         tag: "pre",
-        getAttrs: (el) => {
+        getAttrs: el => {
           const pre = el as HTMLElement;
           const code = pre.querySelector("code.language-mermaid");
           if (!code) return false;
@@ -169,7 +197,10 @@ export const MermaidBlock = Node.create({
         handler: ({ chain, range }) => {
           chain()
             .deleteRange(range)
-            .insertContent({ type: "mermaidBlock", attrs: { code: "graph TD\n  A --> B" } })
+            .insertContent({
+              type: "mermaidBlock",
+              attrs: { code: "graph TD\n  A --> B" },
+            })
             .run();
         },
       }),
@@ -180,7 +211,11 @@ export const MermaidBlock = Node.create({
     return {
       markdown: {
         serialize(
-          state: { write: (s: string) => void; ensureNewLine: () => void; closeBlock: (n: unknown) => void },
+          state: {
+            write: (s: string) => void;
+            ensureNewLine: () => void;
+            closeBlock: (n: unknown) => void;
+          },
           node: { attrs: { code?: string } }
         ) {
           const code = (node.attrs.code ?? "").replace(/\n$/, "");

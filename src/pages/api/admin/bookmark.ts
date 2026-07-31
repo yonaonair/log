@@ -13,8 +13,14 @@ export const GET: APIRoute = async ({ url }) => {
 
     const meta = (name: string): string => {
       const patterns = [
-        new RegExp(`<meta[^>]+(?:property|name)=["']${name}["'][^>]+content=["']([^"']+)["']`, "i"),
-        new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${name}["']`, "i"),
+        new RegExp(
+          `<meta[^>]+(?:property|name)=["']${name}["'][^>]+content=["']([^"']+)["']`,
+          "i"
+        ),
+        new RegExp(
+          `<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${name}["']`,
+          "i"
+        ),
       ];
       for (const p of patterns) {
         const m = html.match(p);

@@ -22,7 +22,9 @@ function ResizableImageView({
   };
   const [isDragging, setIsDragging] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
-  const drag = useRef<{ startX: number; startW: number; dir: 1 | -1 } | null>(null);
+  const drag = useRef<{ startX: number; startW: number; dir: 1 | -1 } | null>(
+    null
+  );
 
   const startResize = useCallback(
     (e: React.MouseEvent, dir: 1 | -1) => {
@@ -111,7 +113,7 @@ function ResizableImageView({
     <NodeViewWrapper
       as="span"
       style={wrapperStyle}
-      className={`resizable-image-wrapper${selected ? " is-selected" : ""}`}
+      className={`resizable-image-wrapper${selected ? "is-selected" : ""}`}
       onMouseDown={() => {
         if (!selected) selectCurrentNode();
       }}
@@ -123,7 +125,11 @@ function ResizableImageView({
         title={title ?? undefined}
         data-drag-handle
         draggable={true}
-        style={{ width: width ? "100%" : "auto", maxWidth: "100%", display: "block" }}
+        style={{
+          width: width ? "100%" : "auto",
+          maxWidth: "100%",
+          display: "block",
+        }}
         onDragStart={e => {
           selectCurrentNode();
           setIsDragging(true);
@@ -151,9 +157,14 @@ function ResizableImageView({
                   const newAlign = align === a ? null : a;
                   updateAttributes({ align: newAlign });
                   // 단락 text-align을 함께 변경해야 인라인 이미지가 실제로 정렬됨
-                  editor.chain().setTextAlign(newAlign ?? "left").run();
+                  editor
+                    .chain()
+                    .setTextAlign(newAlign ?? "left")
+                    .run();
                 }}
-                title={a === "left" ? "왼쪽" : a === "center" ? "가운데" : "오른쪽"}
+                title={
+                  a === "left" ? "왼쪽" : a === "center" ? "가운데" : "오른쪽"
+                }
                 style={{
                   width: 24,
                   height: 24,
@@ -168,7 +179,13 @@ function ResizableImageView({
                   transition: "background 120ms ease, color 120ms ease",
                 }}
               >
-                {a === "left" ? <AlignLeft size={11} /> : a === "center" ? <AlignCenter size={11} /> : <AlignRight size={11} />}
+                {a === "left" ? (
+                  <AlignLeft size={11} />
+                ) : a === "center" ? (
+                  <AlignCenter size={11} />
+                ) : (
+                  <AlignRight size={11} />
+                )}
               </button>
             ))}
           </span>
@@ -196,13 +213,19 @@ export const ResizableImage = Image.extend({
           const w = el.getAttribute("width");
           return w ? Number(w) : null;
         },
-        renderHTML: attrs => (attrs.width ? { width: String(attrs.width) } : {}),
+        renderHTML: attrs =>
+          attrs.width ? { width: String(attrs.width) } : {},
       },
       align: {
         default: null,
         parseHTML: el => {
           const style = el.getAttribute("style") ?? "";
-          if (/margin:\s*0\s+auto|margin-left:\s*auto.*margin-right:\s*auto/.test(style)) return "center";
+          if (
+            /margin:\s*0\s+auto|margin-left:\s*auto.*margin-right:\s*auto/.test(
+              style
+            )
+          )
+            return "center";
           if (/margin-left:\s*auto/.test(style)) return "right";
           if (/float:\s*right/.test(style)) return "right";
           if (/float:\s*left/.test(style)) return "left";
@@ -218,24 +241,38 @@ export const ResizableImage = Image.extend({
       markdown: {
         serialize(
           state: { write: (value: string) => void },
-          node: { attrs: { src: string; alt?: string | null; title?: string | null; width?: number | null; align?: Align } }
+          node: {
+            attrs: {
+              src: string;
+              alt?: string | null;
+              title?: string | null;
+              width?: number | null;
+              align?: Align;
+            };
+          }
         ) {
           const { src, alt, title, width, align } = node.attrs;
           if (width || align) {
             let styleVal = "";
             if (align === "center") styleVal = "display:block;margin:0 auto";
-            else if (align === "right") styleVal = "display:block;margin-left:auto";
-            else if (align === "left") styleVal = "display:block;margin-right:auto";
+            else if (align === "right")
+              styleVal = "display:block;margin-left:auto";
+            else if (align === "left")
+              styleVal = "display:block;margin-right:auto";
             const attrStr = [
               `src="${src}"`,
               alt ? `alt="${alt}"` : "",
               title ? `title="${title}"` : "",
               width ? `width="${width}"` : "",
               styleVal ? `style="${styleVal}"` : "",
-            ].filter(Boolean).join(" ");
+            ]
+              .filter(Boolean)
+              .join(" ");
             state.write(`<img ${attrStr}>`);
           } else {
-            state.write(`![${(alt ?? "").replace(/[[\]]/g, "\\$&")}](${src}${title ? ` "${title}"` : ""})`);
+            state.write(
+              `![${(alt ?? "").replace(/[[\]]/g, "\\$&")}](${src}${title ? ` "${title}"` : ""})`
+            );
           }
         },
         parse: {},

@@ -29,8 +29,7 @@ title: "About"
 
 > **한국농어촌공사 스마트수자원관리시스템 구축** \
 > 필지 데이터를 실시간 시각화하는 관제 대시보드 프론트엔드 구현 (React)\
-> IoT 기기 현장 제어를 위한 모바일 웹뷰(Flutter) 연동 및 렌더링 최적화
-> ****스마트팜 통합 관리 시스템** 개발\
+> IoT 기기 현장 제어를 위한 모바일 웹뷰(Flutter) 연동 및 렌더링 최적화 \***\*스마트팜 통합 관리 시스템** 개발\
 > 온습도·자동 제어 하드웨어 연동 Admin 페이지 구축\
 > IoT 장애 감지 알림 체계 및 상태 로직 설계
 
@@ -38,8 +37,7 @@ title: "About"
 
 > **한국농어촌공사 스마트수자원관리시스템 구축** \
 > 필지 데이터를 실시간 시각화하는 관제 대시보드 프론트엔드 구현 (React)\
-> IoT 기기 현장 제어를 위한 모바일 웹뷰(Flutter) 연동 및 렌더링 최적화
-> ****스마트팜 통합 관리 시스템** 개발\
+> IoT 기기 현장 제어를 위한 모바일 웹뷰(Flutter) 연동 및 렌더링 최적화 \***\*스마트팜 통합 관리 시스템** 개발\
 > 온습도·자동 제어 하드웨어 연동 Admin 페이지 구축\
 > IoT 장애 감지 알림 체계 및 상태 로직 설계
 
@@ -52,13 +50,13 @@ title: "About"
 
 ## Projects
 
-| Project | Description | Stack |
-| --- | --- | --- |
-| 수자원관리 대시보드 | 한국농어촌공사 IoT 실시간 관제 대시보드 | `React` `Flutter` `Material UI` |
-| 마라톤 사진 배포 플랫폼 | OCR 기반 자동 분류 · 클라이언트 사이드 수료증 렌더링 | `Next.js 15` `Supabase` `Cloudflare R2` `GCV API` |
-| 공간인테리어 법인 웹사이트 | 기업 웹사이트 풀스택 구축 | `Next.js` `Supabase` `Resend` `Vercel` |
-| 실시간 채팅앱 | WebSocket 기반 채팅 서비스 | `React` `Supabase` |
-| 활자중독 | 타이핑 연습 웹 앱 | `HTML` `CSS` `JS` `Netlify` |
-| Naver Shopping EP 자동화 | 내부 API 기반 EP 파일 생성 파이프라인 | `Python` `Google Colab` |
+| Project                    | Description                                          | Stack                                             |
+| -------------------------- | ---------------------------------------------------- | ------------------------------------------------- |
+| 수자원관리 대시보드        | 한국농어촌공사 IoT 실시간 관제 대시보드              | `React` `Flutter` `Material UI`                   |
+| 마라톤 사진 배포 플랫폼    | OCR 기반 자동 분류 · 클라이언트 사이드 수료증 렌더링 | `Next.js 15` `Supabase` `Cloudflare R2` `GCV API` |
+| 공간인테리어 법인 웹사이트 | 기업 웹사이트 풀스택 구축                            | `Next.js` `Supabase` `Resend` `Vercel`            |
+| 실시간 채팅앱              | WebSocket 기반 채팅 서비스                           | `React` `Supabase`                                |
+| 활자중독                   | 타이핑 연습 웹 앱                                    | `HTML` `CSS` `JS` `Netlify`                       |
+| Naver Shopping EP 자동화   | 내부 API 기반 EP 파일 생성 파이프라인                | `Python` `Google Colab`                           |
 
 ---

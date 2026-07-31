@@ -35,7 +35,11 @@ import { common, createLowlight } from "lowlight";
 import { Markdown } from "tiptap-markdown";
 import { MessageBubble } from "./extensions/MessageBubble";
 import { Callout } from "./extensions/Callout";
-import { HlYellow, HlBlue, HlInputRules } from "./extensions/YellowHighlightRule";
+import {
+  HlYellow,
+  HlBlue,
+  HlInputRules,
+} from "./extensions/YellowHighlightRule";
 import { MermaidBlock } from "./extensions/MermaidBlock";
 import {
   SlashCommands,
@@ -110,13 +114,44 @@ function FloatingBubbleMenu({ editor }: { editor: TiptapEditor }) {
       }}
       onMouseDown={e => e.preventDefault()}
     >
-      <button className={`bm-btn ${editor.isActive("bold") ? "active" : ""}`} onClick={() => editor.chain().focus().toggleBold().run()}><BoldIcon size={14} /></button>
-      <button className={`bm-btn ${editor.isActive("italic") ? "active" : ""}`} onClick={() => editor.chain().focus().toggleItalic().run()}><ItalicIcon size={14} /></button>
-      <button className={`bm-btn ${editor.isActive("underline") ? "active" : ""}`} onClick={() => editor.chain().focus().toggleUnderline().run()}><UnderlineIcon size={14} /></button>
-      <button className={`bm-btn ${editor.isActive("strike") ? "active" : ""}`} onClick={() => editor.chain().focus().toggleStrike().run()}><Strikethrough size={14} /></button>
+      <button
+        className={`bm-btn ${editor.isActive("bold") ? "active" : ""}`}
+        onClick={() => editor.chain().focus().toggleBold().run()}
+      >
+        <BoldIcon size={14} />
+      </button>
+      <button
+        className={`bm-btn ${editor.isActive("italic") ? "active" : ""}`}
+        onClick={() => editor.chain().focus().toggleItalic().run()}
+      >
+        <ItalicIcon size={14} />
+      </button>
+      <button
+        className={`bm-btn ${editor.isActive("underline") ? "active" : ""}`}
+        onClick={() => editor.chain().focus().toggleUnderline().run()}
+      >
+        <UnderlineIcon size={14} />
+      </button>
+      <button
+        className={`bm-btn ${editor.isActive("strike") ? "active" : ""}`}
+        onClick={() => editor.chain().focus().toggleStrike().run()}
+      >
+        <Strikethrough size={14} />
+      </button>
       <div className="bm-divider" />
-      <button className={`bm-btn ${editor.isActive("highlight") ? "active" : ""}`} onClick={() => editor.chain().focus().toggleHighlight().run()} title="노란 강조"><Highlighter size={14} /></button>
-      <button className={`bm-btn ${editor.isActive("code") ? "active" : ""}`} onClick={() => editor.chain().focus().toggleCode().run()}><Code size={14} /></button>
+      <button
+        className={`bm-btn ${editor.isActive("highlight") ? "active" : ""}`}
+        onClick={() => editor.chain().focus().toggleHighlight().run()}
+        title="노란 강조"
+      >
+        <Highlighter size={14} />
+      </button>
+      <button
+        className={`bm-btn ${editor.isActive("code") ? "active" : ""}`}
+        onClick={() => editor.chain().focus().toggleCode().run()}
+      >
+        <Code size={14} />
+      </button>
       <button
         className={`bm-btn ${editor.isActive("link") ? "active" : ""}`}
         onClick={() => {
@@ -128,12 +163,38 @@ function FloatingBubbleMenu({ editor }: { editor: TiptapEditor }) {
           }
           editor.chain().focus().setLink({ href: url }).run();
         }}
-      ><LinkIcon size={14} /></button>
+      >
+        <LinkIcon size={14} />
+      </button>
       <div className="bm-divider" />
-      <button className={`bm-btn ${editor.isActive({ textAlign: "left" }) ? "active" : ""}`} onClick={() => editor.chain().focus().setTextAlign("left").run()} title="왼쪽 정렬"><AlignLeft size={14} /></button>
-      <button className={`bm-btn ${editor.isActive({ textAlign: "center" }) ? "active" : ""}`} onClick={() => editor.chain().focus().setTextAlign("center").run()} title="가운데 정렬"><AlignCenter size={14} /></button>
-      <button className={`bm-btn ${editor.isActive({ textAlign: "right" }) ? "active" : ""}`} onClick={() => editor.chain().focus().setTextAlign("right").run()} title="오른쪽 정렬"><AlignRight size={14} /></button>
-      <button className={`bm-btn ${editor.isActive({ textAlign: "justify" }) ? "active" : ""}`} onClick={() => editor.chain().focus().setTextAlign("justify").run()} title="양쪽 정렬"><AlignJustify size={14} /></button>
+      <button
+        className={`bm-btn ${editor.isActive({ textAlign: "left" }) ? "active" : ""}`}
+        onClick={() => editor.chain().focus().setTextAlign("left").run()}
+        title="왼쪽 정렬"
+      >
+        <AlignLeft size={14} />
+      </button>
+      <button
+        className={`bm-btn ${editor.isActive({ textAlign: "center" }) ? "active" : ""}`}
+        onClick={() => editor.chain().focus().setTextAlign("center").run()}
+        title="가운데 정렬"
+      >
+        <AlignCenter size={14} />
+      </button>
+      <button
+        className={`bm-btn ${editor.isActive({ textAlign: "right" }) ? "active" : ""}`}
+        onClick={() => editor.chain().focus().setTextAlign("right").run()}
+        title="오른쪽 정렬"
+      >
+        <AlignRight size={14} />
+      </button>
+      <button
+        className={`bm-btn ${editor.isActive({ textAlign: "justify" }) ? "active" : ""}`}
+        onClick={() => editor.chain().focus().setTextAlign("justify").run()}
+        title="양쪽 정렬"
+      >
+        <AlignJustify size={14} />
+      </button>
     </div>
   );
 }
@@ -197,7 +258,9 @@ export default function AboutEditor() {
     range: { from: number; to: number } | null;
   }>({ show: false, items: [], index: 0, range: null });
 
-  const slashSelectRef = useRef<((item: SlashCommandItem) => void) | null>(null);
+  const slashSelectRef = useRef<((item: SlashCommandItem) => void) | null>(
+    null
+  );
   const slashIndexRef = useRef(0);
   const slashItemsRef = useRef<SlashCommandItem[]>([]);
   const pendingBody = useRef<string | null>(null);
@@ -226,7 +289,11 @@ export default function AboutEditor() {
       TableCell,
       CodeBlockLowlight.configure({ lowlight }),
       TextStyle,
-      Markdown.configure({ html: true, tightLists: true, transformPastedText: true }),
+      Markdown.configure({
+        html: true,
+        tightLists: true,
+        transformPastedText: true,
+      }),
       MessageBubble,
       Callout,
       WikiLink,
@@ -242,21 +309,35 @@ export default function AboutEditor() {
           items: ({ query }: { query: string }) => {
             const all = getSlashCommands();
             return query
-              ? all.filter(i => i.title.toLowerCase().includes(query.toLowerCase()))
+              ? all.filter(i =>
+                  i.title.toLowerCase().includes(query.toLowerCase())
+                )
               : all;
           },
           render: () => ({
             onStart: (props: SlashRenderProps) => {
               slashIndexRef.current = 0;
               slashItemsRef.current = props.items;
-              slashSelectRef.current = (item: SlashCommandItem) => props.command(item);
-              setSlashState({ show: true, items: props.items, index: 0, range: props.range });
+              slashSelectRef.current = (item: SlashCommandItem) =>
+                props.command(item);
+              setSlashState({
+                show: true,
+                items: props.items,
+                index: 0,
+                range: props.range,
+              });
             },
             onUpdate: (props: SlashRenderProps) => {
               slashIndexRef.current = 0;
               slashItemsRef.current = props.items;
-              slashSelectRef.current = (item: SlashCommandItem) => props.command(item);
-              setSlashState(s => ({ ...s, items: props.items, range: props.range, index: 0 }));
+              slashSelectRef.current = (item: SlashCommandItem) =>
+                props.command(item);
+              setSlashState(s => ({
+                ...s,
+                items: props.items,
+                range: props.range,
+                index: 0,
+              }));
             },
             onExit: () => {
               slashSelectRef.current = null;
@@ -265,20 +346,24 @@ export default function AboutEditor() {
             onKeyDown: ({ event }: { event: KeyboardEvent }) => {
               if (!slashItemsRef.current.length) return false;
               if (event.key === "ArrowDown") {
-                const newIdx = (slashIndexRef.current + 1) % slashItemsRef.current.length;
+                const newIdx =
+                  (slashIndexRef.current + 1) % slashItemsRef.current.length;
                 slashIndexRef.current = newIdx;
                 setSlashState(s => ({ ...s, index: newIdx }));
                 return true;
               }
               if (event.key === "ArrowUp") {
-                const newIdx = (slashIndexRef.current - 1 + slashItemsRef.current.length) % slashItemsRef.current.length;
+                const newIdx =
+                  (slashIndexRef.current - 1 + slashItemsRef.current.length) %
+                  slashItemsRef.current.length;
                 slashIndexRef.current = newIdx;
                 setSlashState(s => ({ ...s, index: newIdx }));
                 return true;
               }
               if (event.key === "Enter") {
                 const item = slashItemsRef.current[slashIndexRef.current];
-                if (item && slashSelectRef.current) slashSelectRef.current(item);
+                if (item && slashSelectRef.current)
+                  slashSelectRef.current(item);
                 return true;
               }
               if (event.key === "Escape") {
@@ -381,7 +466,6 @@ export default function AboutEditor() {
     if (!blockEditKey || !blockTextareaRef.current) return;
     blockTextareaRef.current.focus();
     blockTextareaRef.current.select();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [blockEditKey]);
 
   const getEditableBlockAtPos = (pos: number) => {
@@ -437,11 +521,13 @@ export default function AboutEditor() {
     const nodeDom = editor.view.nodeDOM(target.from) as HTMLElement | null;
     if (!nodeDom) return;
 
-    const serializer = (editor.storage as MarkdownStorage & {
-      markdown?: {
-        serializer?: { serialize: (content: unknown) => string };
-      };
-    }).markdown?.serializer;
+    const serializer = (
+      editor.storage as MarkdownStorage & {
+        markdown?: {
+          serializer?: { serialize: (content: unknown) => string };
+        };
+      }
+    ).markdown?.serializer;
     if (!serializer) return;
 
     const nodeRect = nodeDom.getBoundingClientRect();
@@ -455,7 +541,7 @@ export default function AboutEditor() {
       from: target.from,
       to: target.to,
       markdown: serializer.serialize(target.node).trimEnd(),
-      top: nodeRect.top,       // 뷰포트 좌표
+      top: nodeRect.top, // 뷰포트 좌표
       left: nodeRect.left,
       width: nodeRect.width,
       minHeight: Math.max(nodeRect.height, 44),
@@ -466,10 +552,7 @@ export default function AboutEditor() {
     const be = blockEditRef.current;
     if (!editor || !be) return;
     restoreHiddenBlock();
-    editor.commands.insertContentAt(
-      { from: be.from, to: be.to },
-      be.markdown
-    );
+    editor.commands.insertContentAt({ from: be.from, to: be.to }, be.markdown);
     setBlockEdit(null);
     blockEditRef.current = null;
     editor.commands.focus();
@@ -483,8 +566,9 @@ export default function AboutEditor() {
 
   const handleSave = async () => {
     const body =
-      (editor?.storage as MarkdownStorage | undefined)?.markdown?.getMarkdown?.() ??
-      rawBody;
+      (
+        editor?.storage as MarkdownStorage | undefined
+      )?.markdown?.getMarkdown?.() ?? rawBody;
 
     setSaving(true);
     try {
@@ -516,7 +600,10 @@ export default function AboutEditor() {
             ) : saved ? (
               "저장됨 ✓"
             ) : (
-              <><Save size={14} style={{ marginRight: 6 }} />저장</>
+              <>
+                <Save size={14} style={{ marginRight: 6 }} />
+                저장
+              </>
             )}
           </button>
         </div>
@@ -579,7 +666,8 @@ export default function AboutEditor() {
             lineHeight: 1.7,
             padding: "2px 4px",
             boxShadow: "0 2px 12px rgba(99,102,241,.15)",
-            fontFamily: "var(--font-orbit), 'SFMono-Regular', Consolas, monospace",
+            fontFamily:
+              "var(--font-orbit), 'SFMono-Regular', Consolas, monospace",
             zIndex: 9999,
             overflow: "hidden",
             boxSizing: "border-box",

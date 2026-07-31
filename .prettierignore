@@ -3,6 +3,7 @@
 
 # Except these files & folders
 !/src
+src/data/blog/**
 !/public
 !/.github
 !tsconfig.json

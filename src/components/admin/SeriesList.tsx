@@ -1,5 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { BookOpen, FileText, ChevronRight, Search, FolderOpen } from "lucide-react";
+import {
+  BookOpen,
+  FileText,
+  ChevronRight,
+  Search,
+  FolderOpen,
+} from "lucide-react";
 
 interface Post {
   slug: string;
@@ -67,36 +73,58 @@ export default function SeriesList() {
   }, []);
 
   const filteredCategories = query
-    ? categories.map(cat => ({
-        ...cat,
-        series: cat.series.filter(
-          s =>
-            s.name.toLowerCase().includes(query.toLowerCase()) ||
-            s.posts.some(p => p.title.toLowerCase().includes(query.toLowerCase()))
-        ),
-      })).filter(cat => cat.series.length > 0)
+    ? categories
+        .map(cat => ({
+          ...cat,
+          series: cat.series.filter(
+            s =>
+              s.name.toLowerCase().includes(query.toLowerCase()) ||
+              s.posts.some(p =>
+                p.title.toLowerCase().includes(query.toLowerCase())
+              )
+          ),
+        }))
+        .filter(cat => cat.series.length > 0)
     : categories;
 
   const fmt = (d: string | null) =>
-    d ? new Date(d).toLocaleDateString("ko-KR", { month: "short", day: "numeric" }) : "";
+    d
+      ? new Date(d).toLocaleDateString("ko-KR", {
+          month: "short",
+          day: "numeric",
+        })
+      : "";
 
-  if (loading) return <div className="list-loading" style={{ paddingTop: 64 }}>불러오는 중…</div>;
+  if (loading)
+    return (
+      <div className="list-loading" style={{ paddingTop: 64 }}>
+        불러오는 중…
+      </div>
+    );
 
-  const seriesKey = (catName: string, seriesName: string) => `${catName}::${seriesName}`;
+  const seriesKey = (catName: string, seriesName: string) =>
+    `${catName}::${seriesName}`;
 
   return (
     <div className="series-list">
       <div className="post-list-header">
         <div className="search-box">
           <Search size={15} className="search-icon" />
-          <input placeholder="시리즈 검색" value={query} onChange={e => setQuery(e.target.value)} />
+          <input
+            placeholder="시리즈 검색"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+          />
         </div>
       </div>
 
       {filteredCategories.length === 0 && !query ? (
         <div className="list-empty">
           <BookOpen size={32} />
-          <p>아직 시리즈가 없습니다. 글 편집 시 메타 설정에서 시리즈를 지정하세요.</p>
+          <p>
+            아직 시리즈가 없습니다. 글 편집 시 메타 설정에서 시리즈를
+            지정하세요.
+          </p>
         </div>
       ) : (
         <div className="series-groups">
@@ -105,16 +133,23 @@ export default function SeriesList() {
               {/* 대분류 헤더 */}
               <button
                 className={`series-group-header ${expandedCat === cat.name ? "open" : ""}`}
-                onClick={() => setExpandedCat(expandedCat === cat.name ? null : cat.name)}
+                onClick={() =>
+                  setExpandedCat(expandedCat === cat.name ? null : cat.name)
+                }
               >
                 <div className="series-group-info">
                   <FolderOpen size={15} />
-                  <span className="series-name" style={{ fontWeight: 600 }}>{cat.name}</span>
+                  <span className="series-name" style={{ fontWeight: 600 }}>
+                    {cat.name}
+                  </span>
                   <span className="series-count">
                     {cat.series.reduce((n, s) => n + s.posts.length, 0)}편
                   </span>
                 </div>
-                <ChevronRight size={15} className={`series-chevron ${expandedCat === cat.name ? "rotated" : ""}`} />
+                <ChevronRight
+                  size={15}
+                  className={`series-chevron ${expandedCat === cat.name ? "rotated" : ""}`}
+                />
               </button>
 
               {/* 중분류 목록 */}
@@ -126,15 +161,24 @@ export default function SeriesList() {
                       <div key={s.name} className="series-group">
                         <button
                           className={`series-group-header ${expandedSeries === key ? "open" : ""}`}
-                          onClick={() => setExpandedSeries(expandedSeries === key ? null : key)}
+                          onClick={() =>
+                            setExpandedSeries(
+                              expandedSeries === key ? null : key
+                            )
+                          }
                           style={{ paddingLeft: "8px" }}
                         >
                           <div className="series-group-info">
                             <BookOpen size={13} />
                             <span className="series-name">{s.name}</span>
-                            <span className="series-count">{s.posts.length}편</span>
+                            <span className="series-count">
+                              {s.posts.length}편
+                            </span>
                           </div>
-                          <ChevronRight size={13} className={`series-chevron ${expandedSeries === key ? "rotated" : ""}`} />
+                          <ChevronRight
+                            size={13}
+                            className={`series-chevron ${expandedSeries === key ? "rotated" : ""}`}
+                          />
                         </button>
 
                         {expandedSeries === key && (
@@ -142,11 +186,18 @@ export default function SeriesList() {
                             {s.posts.map((p, i) => (
                               <li key={p.slug} className="series-post-item">
                                 <span className="series-post-num">{i + 1}</span>
-                                <a href={`/admin/edit/${p.slug}`} className="series-post-title">
+                                <a
+                                  href={`/admin/edit/${p.slug}`}
+                                  className="series-post-title"
+                                >
                                   {p.title || "제목 없음"}
-                                  {p.draft && <span className="draft-badge">초안</span>}
+                                  {p.draft && (
+                                    <span className="draft-badge">초안</span>
+                                  )}
                                 </a>
-                                <span className="series-post-date">{fmt(p.pubDatetime)}</span>
+                                <span className="series-post-date">
+                                  {fmt(p.pubDatetime)}
+                                </span>
                               </li>
                             ))}
                           </ul>
@@ -163,22 +214,36 @@ export default function SeriesList() {
             <div className="series-group">
               <button
                 className={`series-group-header ${expandedCat === "__none" ? "open" : ""}`}
-                onClick={() => setExpandedCat(expandedCat === "__none" ? null : "__none")}
+                onClick={() =>
+                  setExpandedCat(expandedCat === "__none" ? null : "__none")
+                }
               >
                 <div className="series-group-info">
                   <FileText size={15} />
-                  <span className="series-name" style={{ color: "#aaa" }}>분류 없음</span>
+                  <span className="series-name" style={{ color: "#aaa" }}>
+                    분류 없음
+                  </span>
                   <span className="series-count">{noSeries.length}편</span>
                 </div>
-                <ChevronRight size={15} className={`series-chevron ${expandedCat === "__none" ? "rotated" : ""}`} />
+                <ChevronRight
+                  size={15}
+                  className={`series-chevron ${expandedCat === "__none" ? "rotated" : ""}`}
+                />
               </button>
               {expandedCat === "__none" && (
                 <ul className="series-posts">
                   {noSeries.map(p => (
                     <li key={p.slug} className="series-post-item">
                       <span className="series-post-num">—</span>
-                      <a href={`/admin/edit/${p.slug}`} className="series-post-title">{p.title || "제목 없음"}</a>
-                      <span className="series-post-date">{fmt(p.pubDatetime)}</span>
+                      <a
+                        href={`/admin/edit/${p.slug}`}
+                        className="series-post-title"
+                      >
+                        {p.title || "제목 없음"}
+                      </a>
+                      <span className="series-post-date">
+                        {fmt(p.pubDatetime)}
+                      </span>
                     </li>
                   ))}
                 </ul>
