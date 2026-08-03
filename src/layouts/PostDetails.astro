@@ -247,7 +247,11 @@ const nextPost =
         : "-top-3";
 
       const copyButton = document.createElement("button");
-      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      // Code blocks always render with a dark syntax theme regardless of the
+      // site's light/dark mode, so this button uses fixed light-on-dark
+      // colors rather than the theme-relative bg-muted/text-foreground
+      // (which nearly matched the code background in dark mode).
+      copyButton.className = `copy-code absolute end-3 ${topClass} rounded border border-white/15 bg-white/10 px-2 py-1 text-xs leading-4 text-white/90 font-medium hover:bg-white/20`;
       copyButton.innerHTML = copyButtonLabel;
       codeBlock.setAttribute("tabindex", "0");
       codeBlock.appendChild(copyButton);

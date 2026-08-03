@@ -21,5 +21,5 @@ export default [
     files: ["astro.config.ts"],
     rules: { "@typescript-eslint/no-explicit-any": "off" },
   },
-  { ignores: ["dist/**", ".astro", "public/pagefind/**"] },
+  { ignores: ["dist/**", ".vercel/**", ".astro", "public/pagefind/**"] },
 ];

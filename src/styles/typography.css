@@ -114,10 +114,6 @@
       border-radius: 2px;
       padding: 0 2px;
     }
-    html[data-theme="dark"] mark {
-      background: #713f12;
-      color: #fef9c3;
-    }
 
     figcaption {
       @apply opacity-75;
@@ -251,32 +247,6 @@
       border-color: #e5e5e5;
     }
 
-    /* 다크모드 색상 */
-    html[data-theme="dark"] .callout-blue {
-      background: #1e3a5f;
-      border-color: #3b82f6;
-    }
-    html[data-theme="dark"] .callout-green {
-      background: #14532d;
-      border-color: #22c55e;
-    }
-    html[data-theme="dark"] .callout-yellow {
-      background: #422006;
-      border-color: #eab308;
-    }
-    html[data-theme="dark"] .callout-red {
-      background: #450a0a;
-      border-color: #ef4444;
-    }
-    html[data-theme="dark"] .callout-purple {
-      background: #3b0764;
-      border-color: #a855f7;
-    }
-    html[data-theme="dark"] .callout-gray {
-      background: #1f2937;
-      border-color: #6b7280;
-    }
-
     /* 콜아웃 내부 여백 정규화 */
     .callout > *:first-child {
       margin-top: 0;
@@ -391,6 +361,38 @@
       margin: 0;
       border-radius: 0;
     }
+  }
+
+  /* Dark-mode overrides for .app-prose content — kept outside .app-prose so
+     the selector isn't auto-nested into `.app-prose html[data-theme=dark] …`
+     (impossible to match, since <html> is never a descendant of .app-prose). */
+  html[data-theme="dark"] .app-prose mark {
+    background: #713f12;
+    color: #fef9c3;
+  }
+  html[data-theme="dark"] .app-prose .callout-blue {
+    background: #1e3a5f;
+    border-color: #3b82f6;
+  }
+  html[data-theme="dark"] .app-prose .callout-green {
+    background: #14532d;
+    border-color: #22c55e;
+  }
+  html[data-theme="dark"] .app-prose .callout-yellow {
+    background: #422006;
+    border-color: #eab308;
+  }
+  html[data-theme="dark"] .app-prose .callout-red {
+    background: #450a0a;
+    border-color: #ef4444;
+  }
+  html[data-theme="dark"] .app-prose .callout-purple {
+    background: #3b0764;
+    border-color: #a855f7;
+  }
+  html[data-theme="dark"] .app-prose .callout-gray {
+    background: #1f2937;
+    border-color: #6b7280;
   }
 
   /* ===== Quote Highlight Marks ===== */
