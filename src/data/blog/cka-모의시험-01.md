@@ -2,7 +2,7 @@
 title: cka 모의시험 01
 description: ''
 pubDatetime: 2026-12-02T10:50:00.238Z
-modDatetime: 2026-12-02T11:16:54.410Z
+modDatetime: 2026-12-02T11:23:33.640Z
 slug: cka-모의시험-01
 featured: false
 draft: true
@@ -150,7 +150,7 @@ spec:
 ### 1. Add the official Argo CD Helm repository with the name argocd (<https://argoproj.github.io/argo-helm>)
 
 ```
-helm repo add argo https://argoproj.github.io/argo-helm #레포 주소 암기 필요
+helm repo add argocd https://argoproj.github.io/argo-helm #레포 주소 암기 필요
 ```
 
 ### 2. Generate a Helm template using the release name argocd from the Argo CD chart version 7.7.3 for the argocd namespace
@@ -159,6 +159,25 @@ helm repo add argo https://argoproj.github.io/argo-helm #레포 주소 암기 �
 root@controlplane:~$ helm repo list
 NAME    URL                                 
 argo    https://argoproj.github.io/argo-helm
+```
+
+#### 차트 이름 검색하기: helm search repo argo
+
+```
+helm search repo argo
+
+NAME                            CHART VERSION   APP VERSION     DESCRIPTION                                       
+argo/argo                       1.0.0           v2.12.5         A Helm chart for Argo Workflows                   
+argo/argo-cd                    10.20.4         v3.6.4          A Helm chart for Argo CD, a declarative, GitOps...
+argo/argo-ci                    1.0.0           v1.0.0-alpha2   A Helm chart for Argo-CI                          
+argo/argo-events                2.4.28          v1.9.11         A Helm chart for Argo Events, the event-driven ...
+argo/argo-lite                  0.1.0                           Lighweight workflow engine for Kubernetes         
+argo/argo-rollouts              2.43.12         v1.10.2         A Helm chart for Argo Rollouts                    
+argo/argo-workflows             2.0.20          v4.1.7          A Helm chart for Argo Workflows                   
+argo/argocd-applicationset      1.12.1          v0.4.1          A Helm chart for installing ArgoCD ApplicationSet 
+argo/argocd-apps                2.0.10                          A Helm chart for managing additional Argo CD Ap...
+argo/argocd-image-updater       1.5.0           v1.5.0          A Helm chart for Argo CD Image Updater, a tool ...
+argo/argocd-notifications       1.8.1           v1.2.1          A Helm chart for ArgoCD notifications, an add-o...
 ```
 
 ### Ensure that CRDs are not installed by configuring the chart accordingly
