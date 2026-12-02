@@ -2,10 +2,10 @@
 title: cka 모의시험 01
 description: ''
 pubDatetime: 2026-12-02T10:50:00.238Z
-modDatetime: 2026-12-02T11:29:27.385Z
+modDatetime: 2026-12-02T11:35:49.945Z
 slug: cka-모의시험-01
 featured: false
-draft: true
+draft: false
 tags: []
 ---
 # Question: ArgoCD
@@ -205,6 +205,12 @@ helm show values argocd/argo-cd --version 7.7.3 | grep -A5 "^crds:"
 
 ```
 helm template argocd argocd/argo-cd --version 7.7.3 --namespace argocd --set crds.install=false > /root/argo-helm.yaml
+```
+
+## 채점
+
+```
+cd ~/CKA-PREP/Question-1 && chmod +x validate.sh && ./validate.sh
 ```
 
 > ### 복습 질문
