@@ -2,7 +2,7 @@
 title: cka 모의시험 01
 description: ''
 pubDatetime: 2026-12-02T10:50:00.238Z
-modDatetime: 2026-12-02T11:26:09.378Z
+modDatetime: 2026-12-02T11:27:15.304Z
 slug: cka-모의시험-01
 featured: false
 draft: true
@@ -183,6 +183,10 @@ argo/argocd-notifications       1.8.1           v1.2.1          A Helm chart for
 ### 3. Ensure that CRDs are not installed by configuring the chart accordingly
 
 ### 4. Save the generated YAML manifest to /root/argo-helm.yaml
+
+```
+helm template argocd argocd/argo-cd --version 7.7.3 --namespace argocd --set crds.install=false > /root/argo-helm.yaml
+```
 
 > ### 복습 질문
 >
