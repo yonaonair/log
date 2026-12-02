@@ -2,7 +2,7 @@
 title: cka 모의시험 01
 description: ''
 pubDatetime: 2026-12-02T10:50:00.238Z
-modDatetime: 2026-12-02T11:27:15.304Z
+modDatetime: 2026-12-02T11:29:27.385Z
 slug: cka-모의시험-01
 featured: false
 draft: true
@@ -181,6 +181,25 @@ argo/argocd-notifications       1.8.1           v1.2.1          A Helm chart for
 ```
 
 ### 3. Ensure that CRDs are not installed by configuring the chart accordingly
+
+```
+# 차트 안 CRD 템플릿의 구조 (개념)
+{{- if .Values.crds.install }}
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+...
+{{- end }}
+```
+
+#### 값 이름 확인하기
+
+```
+helm show values argocd/argo-cd --version 7.7.3 | grep -A5 "^crds:"
+```
+
+`helm show values` 차트의 기본 설정값 전체를 보여주는 명령 (필수 암기1!)
+
+→ `--skip-crds`**가 아닌 이유:** 이건 차트의 crds/ 폴더에 들어 있는 CRD만 건너뛰게 됨. CRD를 crds/ 폴더가 아니라 일반 templates/ 안에 두고 crds.install 값으로 켜고 끄는 구조. 문제의 configuring the chart(차트를 설정해서)라는 표현도 값을 바꾸라는 힌트
 
 ### 4. Save the generated YAML manifest to /root/argo-helm.yaml
 
