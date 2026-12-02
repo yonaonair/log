@@ -2,7 +2,7 @@
 title: cka 모의시험 01
 description: ''
 pubDatetime: 2026-12-02T10:50:00.238Z
-modDatetime: 2026-12-02T11:35:49.945Z
+modDatetime: 2026-12-02T11:36:08.134Z
 slug: cka-모의시험-01
 featured: false
 draft: false
