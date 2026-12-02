@@ -2,7 +2,7 @@
 title: cka 모의시험 01
 description: ''
 pubDatetime: 2026-12-02T10:50:00.238Z
-modDatetime: 2026-12-02T11:23:33.640Z
+modDatetime: 2026-12-02T11:26:09.378Z
 slug: cka-모의시험-01
 featured: false
 draft: true
@@ -180,9 +180,9 @@ argo/argocd-image-updater       1.5.0           v1.5.0          A Helm chart for
 argo/argocd-notifications       1.8.1           v1.2.1          A Helm chart for ArgoCD notifications, an add-o...
 ```
 
-### Ensure that CRDs are not installed by configuring the chart accordingly
+### 3. Ensure that CRDs are not installed by configuring the chart accordingly
 
-### Save the generated YAML manifest to /root/argo-helm.yaml
+### 4. Save the generated YAML manifest to /root/argo-helm.yaml
 
 > ### 복습 질문
 >
