@@ -2,7 +2,7 @@
 title: cka 모의시험 01
 description: ''
 pubDatetime: 2026-12-02T10:50:00.238Z
-modDatetime: 2026-12-02T11:14:22.100Z
+modDatetime: 2026-12-02T11:16:54.410Z
 slug: cka-모의시험-01
 featured: false
 draft: true
@@ -147,11 +147,23 @@ spec:
 
 ## 풀이
 
-### ArgoCD repo 추가
+### 1. Add the official Argo CD Helm repository with the name argocd (<https://argoproj.github.io/argo-helm>)
 
 ```
 helm repo add argo https://argoproj.github.io/argo-helm #레포 주소 암기 필요
 ```
+
+### 2. Generate a Helm template using the release name argocd from the Argo CD chart version 7.7.3 for the argocd namespace
+
+```
+root@controlplane:~$ helm repo list
+NAME    URL                                 
+argo    https://argoproj.github.io/argo-helm
+```
+
+### Ensure that CRDs are not installed by configuring the chart accordingly
+
+### Save the generated YAML manifest to /root/argo-helm.yaml
 
 > ### 복습 질문
 >
@@ -162,3 +174,5 @@ helm repo add argo https://argoproj.github.io/argo-helm #레포 주소 암기 �
 > 5. CRD는 왜 필요하고, 왜 이 문제에서는 빼야 하나요?
 > 6. 이 차트에서 --skip-crds가 통하지 않는 이유는 무엇인가요?
 > 7. 차트에서 바꿀 수 있는 설정값은 어떻게 찾나요?
+
+### 
